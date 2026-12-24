@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
+using MLG.Business;
 using MLG.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<MlgDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("MLG")));
+builder.Services.AddScoped<TiendaService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
