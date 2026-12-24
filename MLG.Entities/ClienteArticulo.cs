@@ -14,6 +14,9 @@ public class ClienteArticulo
 
     public int Cantidad { get; set; }
 
+    /// <summary>Precio del artículo al comprarlo; no cambia si después se edita el artículo.</summary>
+    public decimal PrecioUnitario { get; set; }
+
     /// <summary>Momento (UTC) de la compra.</summary>
     public DateTime Fecha { get; set; }
 }

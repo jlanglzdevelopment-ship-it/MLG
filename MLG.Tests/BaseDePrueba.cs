@@ -15,6 +15,7 @@ public sealed class BaseDePrueba : IDisposable
     public MlgDbContext Db { get; }
     public ClienteService Clientes { get; }
     public AuthService Auth { get; }
+    public CompraService Compras { get; }
 
     public BaseDePrueba()
     {
@@ -25,6 +26,7 @@ public sealed class BaseDePrueba : IDisposable
         var hasher = new PasswordHasher<Cliente>();
         Clientes = new ClienteService(Db, hasher);
         Auth = new AuthService(Db, hasher, Clientes);
+        Compras = new CompraService(Db);
     }
 
     public Task<ClienteDto> CrearClienteAsync(string correo = "ana@test.com", string contrasena = "contrasena-1") =>

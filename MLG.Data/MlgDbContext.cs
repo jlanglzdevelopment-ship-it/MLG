@@ -53,6 +53,7 @@ public class MlgDbContext(DbContextOptions<MlgDbContext> options) : DbContext(op
         // Restrict: borrar un cliente o un artículo no debe borrar sus compras.
         modelBuilder.Entity<ClienteArticulo>(e =>
         {
+            e.Property(x => x.PrecioUnitario).HasPrecision(18, 2);
             e.HasOne(x => x.Cliente).WithMany(c => c.Compras).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(x => x.Articulo).WithMany(a => a.Compras).OnDelete(DeleteBehavior.Restrict);
             e.ToTable(t => t.HasCheckConstraint("CK_ClienteArticulo_Cantidad", "[Cantidad] > 0"));

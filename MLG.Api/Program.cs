@@ -15,6 +15,7 @@ builder.Services.AddScoped<TiendaService>();
 builder.Services.AddScoped<ArticuloService>();
 builder.Services.AddScoped<ClienteService>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<CompraService>();
 builder.Services.AddSingleton<IPasswordHasher<Cliente>, PasswordHasher<Cliente>>();
 builder.Services.AddSingleton(new ImagenService(
     Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "imagenes")));

@@ -29,7 +29,7 @@ public class ClienteService(MlgDbContext db, IPasswordHasher<Cliente> hasher)
             .OrderByDescending(x => x.Fecha)
             .Select(x => new CompraDto(
                 x.Id, x.ArticuloId, x.Articulo.Codigo, x.Articulo.Descripcion,
-                x.Cantidad, x.Fecha))
+                x.Cantidad, x.PrecioUnitario, x.Fecha))
             .ToListAsync();
     }
 
