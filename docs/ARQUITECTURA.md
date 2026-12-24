@@ -97,4 +97,4 @@ Cada pieza se termina, se prueba y se documenta antes de pasar a la siguiente.
 7. [x] **Compra:** validación y descuento de stock, con sus pruebas.
 8. [x] **Front, CRUD:** proyecto Angular y páginas de tiendas, artículos y clientes.
 9. [x] **Front, compra:** login, catálogo y carrito.
-10. [ ] **Entrega:** README y prueba completa desde cero.
+10. [x] **Entrega:** README y prueba completa desde cero.
