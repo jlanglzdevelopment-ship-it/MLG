@@ -33,7 +33,7 @@ import { textoObligatorio } from '../../services/validadores';
           <mat-error>Escribe la dirección.</mat-error>
         </mat-form-field>
         @if (cliente) {
-          <p class="m-0">
+          <p class="m-0 secundario">
             El correo ({{ cliente.correo }}) y la contraseña solo los puede cambiar el cliente.
           </p>
         } @else {
@@ -66,7 +66,7 @@ import { textoObligatorio } from '../../services/validadores';
         }
       </mat-dialog-content>
       <mat-dialog-actions align="end">
-        <button mat-button type="button" mat-dialog-close>Cancelar</button>
+        <button mat-stroked-button type="button" mat-dialog-close>Cancelar</button>
         <button mat-flat-button type="submit" [disabled]="guardando()">Guardar cliente</button>
       </mat-dialog-actions>
     </form>

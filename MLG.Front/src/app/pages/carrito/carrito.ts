@@ -2,10 +2,11 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { RouterLink } from '@angular/router';
 
+import { Encabezado } from '../../components/encabezado';
+import { Esqueleto } from '../../components/esqueleto';
+import { Estado } from '../../components/estado';
 import { ArticulosService } from '../../services/articulos.service';
 import { CarritoService } from '../../services/carrito.service';
 import { mensajeDeError } from '../../services/errores';
@@ -16,32 +17,119 @@ import { SesionService } from '../../services/sesion.service';
   selector: 'app-carrito',
   imports: [
     CurrencyPipe,
+    Encabezado,
+    Esqueleto,
+    Estado,
     MatButtonModule,
     MatIconModule,
-    MatInputModule,
-    MatProgressBarModule,
     RouterLink,
   ],
   templateUrl: './carrito.html',
   styles: `
     .linea {
-      border-bottom: 1px solid var(--mat-sys-outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      padding: 1rem;
+    }
+
+    .linea + .linea {
+      border-top: 1px solid var(--mat-sys-outline-variant);
     }
 
     .nombre {
-      flex: 1 1 12rem;
+      flex: 1 1 10rem;
       overflow-wrap: anywhere;
     }
 
     .cantidad {
-      width: 7rem;
+      display: flex;
+      overflow: hidden;
+      border: 1px solid var(--mat-sys-outline);
+      border-radius: var(--mat-sys-corner-full);
+
+      &:focus-within {
+        border-color: var(--mat-sys-primary);
+        box-shadow: var(--halo);
+      }
+
+      button,
+      input {
+        height: 34px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+      }
+
+      button {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        padding: 0;
+        cursor: pointer;
+
+        &:is(:hover, :focus-visible):enabled {
+          outline: none;
+          background: var(--resalte);
+        }
+
+        &:disabled {
+          opacity: 0.35;
+          cursor: default;
+        }
+      }
+
+      mat-icon {
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+      }
+
+      input {
+        width: 2.75rem;
+        outline: none;
+        font-weight: 600;
+        text-align: center;
+        appearance: textfield;
+
+        &::-webkit-inner-spin-button {
+          appearance: none;
+        }
+      }
     }
 
     .importe {
-      min-width: 6.5rem;
+      min-width: 6rem;
       text-align: right;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
+    }
+
+    .resumen {
+      position: sticky;
+      top: 76px;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+
+    .total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1rem 0 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--mat-sys-outline-variant);
+      font-weight: 600;
+
+      .precio {
+        font-size: 1.375rem;
+      }
     }
   `,
 })
@@ -82,9 +170,9 @@ export class Carrito {
     this.cargarArticulos();
   }
 
-  /** Ajusta lo escrito a un entero entre 1 y el stock. */
-  protected cambiar(articulo: Articulo, campo: HTMLInputElement) {
-    const cantidad = Math.max(1, Math.min(Math.trunc(campo.valueAsNumber) || 1, articulo.stock));
+  /** Ajusta la cantidad pedida a un entero entre 1 y el stock. */
+  protected cambiar(articulo: Articulo, pedida: number, campo: HTMLInputElement) {
+    const cantidad = Math.max(1, Math.min(Math.trunc(pedida) || 1, articulo.stock));
     campo.value = String(cantidad);
     this.carrito.cambiar(articulo.id, cantidad);
   }

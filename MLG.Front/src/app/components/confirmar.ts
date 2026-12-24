@@ -8,7 +8,7 @@ export interface DatosConfirmar {
   accion: string;
 }
 
-/** Diálogo de confirmación; se cierra con true si el usuario acepta. */
+/** Diálogo para confirmar algo que no se puede deshacer; se cierra con true si el usuario acepta. */
 @Component({
   selector: 'app-confirmar',
   imports: [MatButtonModule, MatDialogModule],
@@ -16,8 +16,8 @@ export interface DatosConfirmar {
     <h2 mat-dialog-title>{{ datos.titulo }}</h2>
     <mat-dialog-content>{{ datos.mensaje }}</mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Cancelar</button>
-      <button mat-flat-button [mat-dialog-close]="true">{{ datos.accion }}</button>
+      <button mat-stroked-button mat-dialog-close>Cancelar</button>
+      <button mat-flat-button class="peligro" [mat-dialog-close]="true">{{ datos.accion }}</button>
     </mat-dialog-actions>
   `,
 })

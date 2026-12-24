@@ -34,9 +34,15 @@ const TAMANO_MAXIMO = 5 * 1024 * 1024;
   templateUrl: './articulo-form.html',
   styles: `
     .vista-previa {
+      display: grid;
+      flex: none;
+      place-items: center;
       width: 5rem;
       height: 5rem;
-      border-radius: 4px;
+      border: 1px solid var(--mat-sys-outline-variant);
+      border-radius: 10px;
+      background: var(--resalte);
+      color: var(--mat-sys-on-surface-variant);
       object-fit: cover;
     }
   `,

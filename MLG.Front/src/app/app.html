@@ -1,35 +1,33 @@
 <header>
-  <div class="container d-flex flex-wrap align-items-end column-gap-5">
-    <span class="marca">Tiendas MLG</span>
-    <nav mat-tab-nav-bar [tabPanel]="panel" mat-stretch-tabs="false" aria-label="Secciones">
+  <div class="container d-flex flex-wrap align-items-center column-gap-4">
+    <a class="marca" routerLink="/">
+      <mat-icon aria-hidden="true">storefront</mat-icon>
+      Tiendas MLG
+    </a>
+    <nav aria-label="Secciones">
       @for (seccion of secciones(); track seccion.ruta) {
-        <a
-          mat-tab-link
-          [routerLink]="seccion.ruta"
-          routerLinkActive
-          #enlace="routerLinkActive"
-          [active]="enlace.isActive"
-        >
+        <a [routerLink]="seccion.ruta" routerLinkActive="activa" ariaCurrentWhenActive="page">
           {{ seccion.nombre }}
           @if (seccion.ruta === '/carrito' && carrito.piezas()) {
-            ({{ carrito.piezas() }})
+            @for (piezas of [carrito.piezas()]; track piezas) {
+              <span class="piezas rebote">{{ piezas }}</span>
+            }
           }
         </a>
       }
     </nav>
     <div class="cuenta ms-auto">
       @if (sesion.actual(); as actual) {
-        <span>{{ actual.nombre }}</span>
+        <span class="inicial" aria-hidden="true">{{ actual.nombre.charAt(0) }}</span>
+        <span class="nombre">{{ actual.nombre }}</span>
         <button mat-button (click)="cerrarSesion()">Cerrar sesión</button>
       } @else {
-        <a mat-button routerLink="/login">Iniciar sesión</a>
+        <a mat-stroked-button routerLink="/login">Iniciar sesión</a>
       }
     </div>
   </div>
 </header>
 
-<mat-tab-nav-panel #panel>
-  <main class="container py-4">
-    <router-outlet />
-  </main>
-</mat-tab-nav-panel>
+<main class="container py-4 py-md-5">
+  <router-outlet />
+</main>

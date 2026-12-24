@@ -1,80 +1,145 @@
-<h1 class="mb-4">Carrito</h1>
+<app-encabezado titulo="Carrito" />
 
 @if (comprado()) {
-  <div class="panel vacio" role="status">
-    <p class="fw-semibold mb-3">Compra confirmada. Quedó registrada a tu nombre.</p>
+  <app-estado
+    class="panel"
+    role="status"
+    tipo="exito"
+    icono="check"
+    titulo="Compra confirmada"
+    mensaje="Quedó registrada a tu nombre."
+  >
     <a mat-flat-button routerLink="/catalogo">Seguir comprando</a>
-  </div>
+  </app-estado>
 } @else if (carrito.articulos().length === 0) {
-  <div class="panel vacio">
-    <p class="mb-3">Tu carrito está vacío.</p>
+  <app-estado
+    class="panel"
+    icono="shopping_cart"
+    titulo="Tu carrito está vacío"
+    mensaje="Lo que agregues desde el catálogo aparecerá aquí."
+  >
     <a mat-flat-button routerLink="/catalogo">Ver catálogo</a>
-  </div>
+  </app-estado>
 } @else if (lineas(); as lista) {
-  <div class="panel">
-    @for (linea of lista; track linea.articuloId) {
-      <div class="linea d-flex flex-wrap align-items-center gap-3 p-3">
-        @if (linea.articulo; as articulo) {
-          <div class="nombre">
-            <div class="fw-semibold">{{ articulo.descripcion }}</div>
-            <div>{{ articulo.precio | currency }} c/u</div>
-            @if (linea.cantidad > articulo.stock) {
-              <p class="error">
-                {{ articulo.stock ? 'Solo quedan ' + articulo.stock : 'Agotado: quítalo' }}
+  <div class="row g-3 align-items-start">
+    <div class="col-12 col-lg-8">
+      <div class="panel">
+        @for (linea of lista; track linea.articuloId) {
+          <div class="linea" animate.leave="salida">
+            @if (linea.articulo; as articulo) {
+              @if (articulo.imagen) {
+                <img class="miniatura" [src]="articulo.imagen" alt="" />
+              } @else {
+                <span class="miniatura"><mat-icon aria-hidden="true">image</mat-icon></span>
+              }
+              <div class="nombre">
+                <div class="fw-semibold">{{ articulo.descripcion }}</div>
+                <div class="secundario">{{ articulo.precio | currency }} c/u</div>
+                @if (linea.cantidad > articulo.stock) {
+                  <p class="error">
+                    {{ articulo.stock ? 'Solo quedan ' + articulo.stock : 'Agotado: quítalo' }}
+                  </p>
+                }
+              </div>
+              <div class="cantidad">
+                <button
+                  type="button"
+                  [disabled]="confirmando() || linea.cantidad <= 1"
+                  (click)="cambiar(articulo, linea.cantidad - 1, cantidad)"
+                  [attr.aria-label]="'Quitar una pieza de ' + articulo.descripcion"
+                >
+                  <mat-icon>remove</mat-icon>
+                </button>
+                <input
+                  #cantidad
+                  type="number"
+                  min="1"
+                  [max]="articulo.stock"
+                  [value]="linea.cantidad"
+                  [disabled]="confirmando()"
+                  (change)="cambiar(articulo, cantidad.valueAsNumber, cantidad)"
+                  [attr.aria-label]="'Cantidad de ' + articulo.descripcion"
+                />
+                <button
+                  type="button"
+                  [disabled]="confirmando() || linea.cantidad >= articulo.stock"
+                  (click)="cambiar(articulo, linea.cantidad + 1, cantidad)"
+                  [attr.aria-label]="'Agregar una pieza de ' + articulo.descripcion"
+                >
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+              <span class="importe">{{ linea.cantidad * articulo.precio | currency }}</span>
+            } @else {
+              <p class="error nombre">
+                Este artículo ya no está a la venta. Quítalo para continuar.
               </p>
             }
-          </div>
-          <mat-form-field class="cantidad">
-            <mat-label>Cantidad</mat-label>
-            <input
-              #cantidad
-              matInput
-              type="number"
-              min="1"
-              [max]="articulo.stock"
-              [value]="linea.cantidad"
+            <button
+              mat-icon-button
+              class="peligro"
               [disabled]="confirmando()"
-              (change)="cambiar(articulo, cantidad)"
-              [attr.aria-label]="'Cantidad de ' + articulo.descripcion"
-            />
-          </mat-form-field>
-          <span class="importe">{{ linea.cantidad * articulo.precio | currency }}</span>
-        } @else {
-          <p class="error nombre">Este artículo ya no está a la venta. Quítalo para continuar.</p>
+              (click)="carrito.quitar(linea.articuloId)"
+              [attr.aria-label]="'Quitar ' + (linea.articulo?.descripcion ?? 'artículo')"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
         }
-        <button
-          mat-icon-button
-          [disabled]="confirmando()"
-          (click)="carrito.quitar(linea.articuloId)"
-          [attr.aria-label]="'Quitar ' + (linea.articulo?.descripcion ?? 'artículo')"
-        >
-          <mat-icon>delete</mat-icon>
-        </button>
       </div>
-    }
-    <div class="d-flex flex-wrap justify-content-end align-items-center gap-3 p-3">
-      <span class="fw-semibold">Total</span>
-      <span class="precio">{{ total() | currency }}</span>
-      @if (sesion.actual()) {
-        <button mat-flat-button [disabled]="!comprable() || confirmando()" (click)="confirmar()">
-          Confirmar compra
-        </button>
-      } @else {
-        <a mat-flat-button routerLink="/login" [queryParams]="{ volver: '/carrito' }">
-          Iniciar sesión para comprar
-        </a>
-      }
+    </div>
+    <div class="col-12 col-lg-4 resumen">
+      <section class="panel p-4" aria-label="Resumen">
+        <h2>Resumen</h2>
+        <div class="d-flex justify-content-between secundario">
+          <span>Piezas</span>
+          <span>{{ carrito.piezas() }}</span>
+        </div>
+        <div class="total">
+          <span>Total</span>
+          @for (importe of [total()]; track importe) {
+            <span class="precio rebote">{{ importe | currency }}</span>
+          }
+        </div>
+        @if (sesion.actual()) {
+          <button
+            mat-flat-button
+            class="w-100"
+            [disabled]="!comprable() || confirmando()"
+            (click)="confirmar()"
+          >
+            {{ confirmando() ? 'Confirmando…' : 'Confirmar compra' }}
+          </button>
+          @if (!comprable()) {
+            <p class="secundario mt-3 mb-0">Corrige los artículos marcados para continuar.</p>
+          }
+        } @else {
+          <a
+            mat-flat-button
+            class="w-100"
+            routerLink="/login"
+            [queryParams]="{ volver: '/carrito' }"
+          >
+            Iniciar sesión para comprar
+          </a>
+        }
+        @if (error()) {
+          <p class="error mt-3" role="alert">{{ error() }}</p>
+        }
+      </section>
     </div>
   </div>
-} @else if (!error()) {
-  <mat-progress-bar mode="indeterminate" aria-label="Cargando" />
-}
-
-@if (error()) {
-  <div class="mt-3" role="alert">
-    <p class="error">{{ error() }}</p>
-    @if (!lineas()) {
-      <button mat-stroked-button class="mt-3" (click)="cargar()">Reintentar</button>
-    }
-  </div>
+} @else if (error()) {
+  <app-estado
+    class="panel"
+    role="alert"
+    tipo="error"
+    icono="error_outline"
+    titulo="No se pudo cargar el carrito"
+    [mensaje]="error()"
+  >
+    <button mat-stroked-button (click)="cargar()">Reintentar</button>
+  </app-estado>
+} @else {
+  <app-esqueleto class="panel" [filas]="carrito.articulos().length" />
 }

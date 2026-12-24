@@ -21,7 +21,7 @@ MLG/
 ├── MLG.Front/             Angular
 │   ├── proxy.conf.json    Envía /api e /imagenes a la API en desarrollo
 │   └── src/app/
-│       ├── components/    Base de las páginas CRUD y diálogo de confirmación
+│       ├── components/    Base de las páginas CRUD, confirmación, acciones, encabezado, estados y esqueleto
 │       ├── pages/         tiendas, articulos, clientes, login, catalogo, carrito
 │       └── services/      Llamadas a la API, sesión y carrito
 │
@@ -89,6 +89,8 @@ petición, llama a Business y responde. También configura JWT, Swagger y la eje
 - **Fechas:** se guardan en UTC.
 - **Bootstrap 5 y Angular Material:** Material pone los componentes (tablas, formularios, diálogos). De Bootstrap se
   cargan solo la rejilla y las utilidades; sus estilos base chocan con los de Material.
+- **Aspecto:** Zard UI es solo la referencia visual; no es una dependencia, porque pide Tailwind. Su estilo (bordes finos,
+  esquinas de 10 y 14 px, halo al enfocar) se logra con el tema de Material, en `MLG.Front/src/styles.scss`.
 - **Sin CORS:** en desarrollo, el proxy de Angular hace que el front y la API compartan origen.
 - **Nombres:** proyectos en inglés, como las capas del examen; entidades en español, como sus tablas.
 
@@ -107,3 +109,4 @@ Cada pieza se termina, se prueba y se documenta antes de pasar a la siguiente.
 9. [x] **Front, compra:** login, catálogo y carrito.
 10. [x] **Entrega:** README y prueba completa desde cero.
 11. [x] **Administrador:** usuario, permisos por rol y login como página inicial.
+12. [x] **Aspecto del front:** tema, estructura de página, CRUD y compra.

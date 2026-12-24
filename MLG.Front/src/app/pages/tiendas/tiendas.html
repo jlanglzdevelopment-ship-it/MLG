@@ -1,21 +1,31 @@
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-  <h1>Tiendas</h1>
+<app-encabezado titulo="Tiendas" descripcion="Sucursales donde se venden los artículos.">
   <button mat-flat-button (click)="editar()">
     <mat-icon>add</mat-icon>
     Agregar tienda
   </button>
-</div>
+</app-encabezado>
 
 @if (error()) {
-  <div class="panel vacio" role="alert">
-    <p class="error mb-3">{{ error() }}</p>
+  <app-estado
+    class="panel"
+    role="alert"
+    tipo="error"
+    icono="error_outline"
+    titulo="No se pudieron cargar las tiendas"
+    [mensaje]="error()"
+  >
     <button mat-stroked-button (click)="cargar()">Reintentar</button>
-  </div>
+  </app-estado>
 } @else if (registros(); as lista) {
-  <div class="panel">
-    @if (lista.length === 0) {
-      <p class="vacio m-0">Aún no hay tiendas. Agrega la primera para poder asignarle artículos.</p>
-    } @else {
+  @if (lista.length === 0) {
+    <app-estado
+      class="panel"
+      icono="storefront"
+      titulo="Aún no hay tiendas"
+      mensaje="Agrega la primera para poder asignarle artículos."
+    />
+  } @else {
+    <div class="panel">
       <table mat-table [dataSource]="lista">
         <ng-container matColumnDef="sucursal">
           <th mat-header-cell *matHeaderCellDef>Sucursal</th>
@@ -28,27 +38,14 @@
         <ng-container matColumnDef="acciones">
           <th mat-header-cell *matHeaderCellDef class="acciones">Acciones</th>
           <td mat-cell *matCellDef="let tienda" class="acciones">
-            <button
-              mat-icon-button
-              (click)="editar(tienda)"
-              [attr.aria-label]="'Editar ' + tienda.sucursal"
-            >
-              <mat-icon>edit</mat-icon>
-            </button>
-            <button
-              mat-icon-button
-              (click)="eliminar(tienda)"
-              [attr.aria-label]="'Eliminar ' + tienda.sucursal"
-            >
-              <mat-icon>delete</mat-icon>
-            </button>
+            <app-acciones [acciones]="acciones" [registro]="tienda" [de]="tienda.sucursal" />
           </td>
         </ng-container>
         <tr mat-header-row *matHeaderRowDef="columnas"></tr>
         <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
       </table>
-    }
-  </div>
+    </div>
+  }
 } @else {
-  <mat-progress-bar mode="indeterminate" aria-label="Cargando" />
+  <app-esqueleto class="panel" />
 }

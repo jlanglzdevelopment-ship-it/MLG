@@ -1,9 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 
+import { Accion, Acciones } from '../../components/acciones';
+import { Encabezado } from '../../components/encabezado';
+import { Esqueleto } from '../../components/esqueleto';
+import { Estado } from '../../components/estado';
 import { PaginaCrud } from '../../components/pagina-crud';
 import { ClientesService } from '../../services/clientes.service';
 import { Cliente } from '../../services/modelos';
@@ -12,12 +15,25 @@ import { ComprasCliente } from './compras-cliente';
 
 @Component({
   selector: 'app-clientes',
-  imports: [MatButtonModule, MatIconModule, MatProgressBarModule, MatTableModule],
+  imports: [
+    Acciones,
+    MatButtonModule,
+    MatIconModule,
+    Encabezado,
+    Esqueleto,
+    Estado,
+    MatTableModule,
+  ],
   templateUrl: './clientes.html',
 })
 export class Clientes extends PaginaCrud<Cliente> {
   private readonly clientes = inject(ClientesService);
   protected readonly columnas = ['nombre', 'correo', 'direccion', 'acciones'];
+  protected readonly acciones: Accion<Cliente>[] = [
+    { nombre: 'Ver compras', icono: 'receipt_long', ejecutar: (c) => this.verCompras(c) },
+    { nombre: 'Editar', icono: 'edit', ejecutar: (c) => this.editar(c) },
+    { nombre: 'Eliminar', icono: 'delete', ejecutar: (c) => this.eliminar(c), peligro: true },
+  ];
 
   protected listar() {
     return this.clientes.listar();

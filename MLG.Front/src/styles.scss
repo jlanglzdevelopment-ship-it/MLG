@@ -1,15 +1,17 @@
 // Material pone los componentes; de Bootstrap solo se cargan la rejilla y las utilidades (ver angular.json),
 // para que sus estilos base no choquen con los de Material.
 @use '@angular/material' as mat;
+@use 'material-icons/iconfont/outlined.css';
 
 html {
   color-scheme: light;
+  scrollbar-gutter: stable;
 
   @include mat.theme(
     (
       color: mat.$azure-palette,
       typography: 'Figtree Variable',
-      density: 0,
+      density: -1,
     )
   );
 
@@ -20,15 +22,105 @@ html {
       secondary-container: #dde5fb,
       on-secondary-container: #16295c,
       surface: #ffffff,
-      background: #eef2f7,
+      background: #f8fafc,
       on-surface: #172033,
-      on-surface-variant: #4c5870,
-      outline-variant: #d5dce8,
+      on-surface-variant: #5a667d,
+      outline: #c3ccda,
+      outline-variant: #e3e8f0,
       error: #b3261e,
+      // Controles de 10px y contenedores de 14px, en lugar de las píldoras de Material.
+      corner-full: 10px,
+      corner-extra-small: 10px,
+      corner-extra-large: 14px,
+      // Sombras de lo que flota: listas desplegables, avisos y diálogos.
+      level2: (
+        0 4px 12px rgb(23 32 51 / 10%),
+      ),
+      level3: (
+        0 16px 40px rgb(23 32 51 / 16%),
+      ),
     )
   );
 
-  --etiqueta: #ffd43b;
+  @include mat.button-overrides(
+    (
+      filled-horizontal-padding: 16px,
+      outlined-horizontal-padding: 16px,
+      outlined-label-text-color: var(--mat-sys-on-surface),
+    )
+  );
+
+  @include mat.icon-button-overrides(
+    (
+      icon-size: 20px,
+    )
+  );
+
+  @include mat.form-field-overrides(
+    (
+      container-height: 48px,
+      container-vertical-padding: 12px,
+      container-text-size: 0.9375rem,
+      outlined-label-text-size: 0.9375rem,
+      outlined-focus-outline-width: 1px,
+      outlined-hover-outline-color: var(--mat-sys-on-surface-variant),
+    )
+  );
+
+  @include mat.select-overrides(
+    (
+      panel-background-color: var(--mat-sys-surface),
+    )
+  );
+
+  @include mat.menu-overrides(
+    (
+      container-color: var(--mat-sys-surface),
+      container-shape: var(--mat-sys-corner-extra-small),
+      item-hover-state-layer-color: var(--resalte),
+      item-focus-state-layer-color: var(--resalte),
+    )
+  );
+
+  @include mat.option-overrides(
+    (
+      hover-state-layer-color: var(--resalte),
+      focus-state-layer-color: var(--resalte),
+      selected-state-layer-color: var(--mat-sys-secondary-container),
+    )
+  );
+
+  @include mat.table-overrides(
+    (
+      header-container-height: 44px,
+      header-headline-color: var(--mat-sys-on-surface-variant),
+      header-headline-size: 0.8125rem,
+      row-item-outline-color: var(--mat-sys-outline-variant),
+    )
+  );
+
+  @include mat.dialog-overrides(
+    (
+      container-elevation-shadow: var(--mat-sys-level3),
+      headline-padding: 20px 24px 4px,
+      actions-padding: 12px 24px,
+      subhead-size: 1.125rem,
+      subhead-weight: 600,
+    )
+  );
+
+  @include mat.snack-bar-overrides(
+    (
+      container-color: var(--mat-sys-surface),
+      supporting-text-color: var(--mat-sys-on-surface),
+      button-color: var(--mat-sys-primary),
+    )
+  );
+
+  --resalte: #eef2f7;
+  --radio-panel: 14px;
+  --halo: 0 0 0 3px color-mix(in srgb, var(--mat-sys-primary) 25%, transparent);
+  --halo-error: 0 0 0 3px color-mix(in srgb, var(--mat-sys-error) 20%, transparent);
 }
 
 *,
@@ -50,26 +142,164 @@ h1 {
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
-// El precio se ve como la etiqueta de anaquel de una tienda.
+// El precio resalta por peso y tamaño, sin fondo.
 .precio {
   display: inline-block;
-  padding: 0.125rem 0.5rem;
-  border-radius: 3px;
-  background: var(--etiqueta);
-  color: #172033;
-  font-size: 1rem;
-  font-weight: 800;
+  font-size: 1.125rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
   white-space: nowrap;
+}
+
+// En una tabla basta con el peso.
+.mat-mdc-table .precio {
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: normal;
 }
 
 .panel {
   overflow-x: auto;
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 6px;
+  border-radius: var(--radio-panel);
   background: var(--mat-sys-surface);
+  box-shadow: 0 1px 2px rgb(23 32 51 / 5%);
+}
+
+// Botones: halo al enfocar con el teclado y un leve hundimiento al presionar.
+.mat-mdc-button-base {
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease;
+
+  &:focus-visible {
+    box-shadow: var(--halo);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+// Campos: el mismo halo, en rojo si el dato no es válido.
+.mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  border-radius: var(--mat-sys-corner-extra-small);
+  transition: box-shadow 150ms ease;
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  box-shadow: var(--halo);
+}
+
+.mat-mdc-form-field.mat-focused.mat-form-field-invalid .mat-mdc-text-field-wrapper {
+  box-shadow: var(--halo-error);
+}
+
+// Material reserva 40px sobre el título; aquí basta con el espacio del diálogo.
+.mat-mdc-dialog-title::before {
+  height: 28px !important;
+}
+
+.mat-mdc-dialog-actions {
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  background: var(--mat-sys-background);
+}
+
+.mat-mdc-dialog-content {
+  padding-bottom: 20px !important;
+}
+
+// Lo que borra algo: el botón que lo confirma va en rojo; el de la fila, solo al señalarlo.
+.peligro {
+  &.mat-mdc-unelevated-button {
+    @include mat.button-overrides(
+      (
+        filled-container-color: var(--mat-sys-error),
+        filled-label-text-color: #ffffff,
+      )
+    );
+  }
+
+  &.mat-mdc-icon-button:is(:hover, :focus-visible) {
+    color: var(--mat-sys-error);
+  }
+
+  &.mat-mdc-menu-item {
+    @include mat.menu-overrides(
+      (
+        item-label-text-color: var(--mat-sys-error),
+        item-icon-color: var(--mat-sys-error),
+      )
+    );
+  }
+}
+
+// Lista desplegable: separada del campo y redondeada por completo.
+.cdk-overlay-pane .mat-mdc-select-panel.mat-mdc-select-panel {
+  margin: 6px 0;
+  padding: 4px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--mat-sys-corner-extra-small);
+
+  .mat-mdc-option {
+    min-height: 40px;
+    border-radius: 6px;
+  }
+}
+
+// Tablas: la fila se marca al pasar el cursor y la última no duplica el borde del panel.
+.mat-mdc-row {
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background: var(--mat-sys-background);
+  }
+
+  &:last-child .mat-mdc-cell {
+    border-bottom: 0;
+  }
+}
+
+.mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
+  border: 1px solid var(--mat-sys-outline-variant);
+  box-shadow: var(--mat-sys-level2);
+}
+
+.miniatura {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0.5rem 0;
+  border-radius: 8px;
+  background: var(--resalte);
+  color: var(--mat-sys-on-surface-variant);
+  object-fit: cover;
+}
+
+// Etiqueta corta dentro de una tabla.
+.insignia {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 6px;
+  background: var(--resalte);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &.agotado {
+    background: color-mix(in srgb, var(--mat-sys-error) 10%, transparent);
+    color: var(--mat-sys-error);
+  }
+}
+
+.secundario {
+  color: var(--mat-sys-on-surface-variant);
 }
 
 .numero {
@@ -83,10 +313,80 @@ h1 {
   white-space: nowrap;
 }
 
-.vacio {
-  padding: 3rem 1.5rem;
-  text-align: center;
-  color: var(--mat-sys-on-surface-variant);
+// Pieza gris de los esqueletos de carga. Aparece con retraso para no parpadear si la carga es inmediata.
+.hueso {
+  display: block;
+  height: 14px;
+  border-radius: 6px;
+  background: var(--mat-sys-outline-variant);
+  animation:
+    aparecer 200ms 150ms backwards,
+    pulso 1.6s 350ms ease-in-out infinite;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pulso {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+// Movimiento: entrada escalonada (--orden), salida de una línea y rebote de un valor que cambia.
+.entrada {
+  animation: entrar 300ms calc(min(var(--orden, 0), 7) * 40ms) ease-out backwards;
+}
+
+.salida {
+  animation: salir 180ms ease-in forwards;
+}
+
+.rebote {
+  animation: rebotar 250ms ease-out;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes salir {
+  to {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes rebotar {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }
 
 .error {
@@ -95,7 +395,7 @@ h1 {
   font-weight: 600;
 }
 
-// En móvil la tabla se compacta para que las acciones queden a la vista.
+// En móvil la tabla se compacta para que quepa a lo ancho.
 @media (max-width: 575.98px) {
   .panel .mat-mdc-cell,
   .panel .mat-mdc-header-cell,
@@ -103,8 +403,8 @@ h1 {
     padding: 0.5rem;
   }
 
-  .acciones .mat-mdc-icon-button {
-    display: block;
-    margin-left: auto;
+  // El menú de la fila es más angosto que su encabezado, que queda solo para lectores de pantalla.
+  .mat-mdc-header-cell.acciones {
+    font-size: 0;
   }
 }

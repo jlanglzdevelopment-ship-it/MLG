@@ -1,26 +1,113 @@
 header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  // Se queda quieta mientras cambia la página.
+  view-transition-name: cabecera;
   border-bottom: 1px solid var(--mat-sys-outline-variant);
-  background: var(--mat-sys-surface);
+  background: color-mix(in srgb, var(--mat-sys-surface) 88%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .marca {
-  padding: 0.75rem 0;
-  color: var(--mat-sys-primary);
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 60px;
+  color: var(--mat-sys-on-surface);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+
+  mat-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary);
+    font-size: 20px;
+  }
 }
 
 nav {
-  --mat-tab-divider-height: 0;
+  display: flex;
+  gap: 0.25rem;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 36px;
+    padding: 0 0.75rem;
+    border-radius: var(--mat-sys-corner-full);
+    color: var(--mat-sys-on-surface-variant);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+
+    &:hover,
+    &.activa {
+      background: var(--resalte);
+      color: var(--mat-sys-on-surface);
+    }
+
+    &.activa {
+      font-weight: 600;
+    }
+  }
+}
+
+.marca:focus-visible,
+nav a:focus-visible {
+  border-radius: var(--mat-sys-corner-full);
+  outline: none;
+  box-shadow: var(--halo);
+}
+
+.piezas {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+  text-align: center;
 }
 
 .cuenta {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  min-height: 48px;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.inicial {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
   font-weight: 600;
+  text-transform: uppercase;
+}
+
+.nombre {
+  overflow: hidden;
+  max-width: 12rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 // En móvil las secciones ocupan su propia fila, debajo de la marca y la cuenta.
@@ -28,5 +115,10 @@ nav {
   nav {
     order: 1;
     width: 100%;
+    padding-bottom: 0.625rem;
+  }
+
+  .nombre {
+    display: none;
   }
 }

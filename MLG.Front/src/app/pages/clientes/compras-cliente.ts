@@ -2,9 +2,10 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 
+import { Esqueleto } from '../../components/esqueleto';
+import { Estado } from '../../components/estado';
 import { ClientesService } from '../../services/clientes.service';
 import { mensajeDeError } from '../../services/errores';
 import { Cliente, Compra } from '../../services/modelos';
@@ -15,9 +16,10 @@ import { Cliente, Compra } from '../../services/modelos';
   imports: [
     CurrencyPipe,
     DatePipe,
+    Esqueleto,
+    Estado,
     MatButtonModule,
     MatDialogModule,
-    MatProgressBarModule,
     MatTableModule,
   ],
   template: `
@@ -27,7 +29,7 @@ import { Cliente, Compra } from '../../services/modelos';
         <p class="error" role="alert">{{ error() }}</p>
       } @else if (compras(); as lista) {
         @if (lista.length === 0) {
-          <p class="vacio m-0">Este cliente aún no ha comprado nada.</p>
+          <app-estado icono="receipt_long" titulo="Este cliente aún no ha comprado nada" />
         } @else {
           <div class="panel">
             <table mat-table [dataSource]="lista">
@@ -64,11 +66,11 @@ import { Cliente, Compra } from '../../services/modelos';
           </div>
         }
       } @else {
-        <mat-progress-bar mode="indeterminate" aria-label="Cargando" />
+        <app-esqueleto class="panel" [filas]="3" />
       }
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>Cerrar</button>
+      <button mat-stroked-button mat-dialog-close>Cerrar</button>
     </mat-dialog-actions>
   `,
 })

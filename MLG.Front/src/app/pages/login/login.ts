@@ -1,6 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
 
@@ -9,10 +10,18 @@ import { SesionService } from '../../services/sesion.service';
 
 @Component({
   selector: 'app-login',
-  imports: [MatButtonModule, MatInputModule, ReactiveFormsModule, RouterLink],
+  imports: [MatButtonModule, MatIconModule, MatInputModule, ReactiveFormsModule, RouterLink],
   template: `
-    <form class="panel d-flex flex-column gap-3 p-4" [formGroup]="form" (ngSubmit)="entrar()">
-      <h1>Iniciar sesión</h1>
+    <form
+      class="panel entrada d-flex flex-column gap-3 p-4"
+      [formGroup]="form"
+      (ngSubmit)="entrar()"
+    >
+      <div class="text-center mb-2">
+        <mat-icon class="logo" aria-hidden="true">storefront</mat-icon>
+        <h1>Iniciar sesión</h1>
+        <p class="secundario mt-1 mb-0">Entra con tu correo y tu contraseña.</p>
+      </div>
       <mat-form-field>
         <mat-label>Correo</mat-label>
         <input matInput type="email" formControlName="correo" autocomplete="username" />
@@ -31,14 +40,32 @@ import { SesionService } from '../../services/sesion.service';
       @if (error()) {
         <p class="error" role="alert">{{ error() }}</p>
       }
-      <button mat-flat-button type="submit" [disabled]="entrando()">Iniciar sesión</button>
+      <button mat-flat-button type="submit" [disabled]="entrando()">
+        {{ entrando() ? 'Entrando…' : 'Iniciar sesión' }}
+      </button>
       <a mat-button routerLink="/catalogo">Ver catálogo</a>
     </form>
   `,
   styles: `
     form {
-      max-width: 26rem;
-      margin: 0 auto;
+      max-width: 25rem;
+      margin: clamp(0rem, 6vh, 4rem) auto 0;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    .logo {
+      display: inline-grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      border-radius: 14px;
+      background: var(--mat-sys-primary);
+      color: var(--mat-sys-on-primary);
+      font-size: 28px;
     }
   `,
 })

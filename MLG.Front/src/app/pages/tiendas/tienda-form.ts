@@ -32,7 +32,7 @@ import { textoObligatorio } from '../../services/validadores';
         }
       </mat-dialog-content>
       <mat-dialog-actions align="end">
-        <button mat-button type="button" mat-dialog-close>Cancelar</button>
+        <button mat-stroked-button type="button" mat-dialog-close>Cancelar</button>
         <button mat-flat-button type="submit" [disabled]="guardando()">Guardar tienda</button>
       </mat-dialog-actions>
     </form>
