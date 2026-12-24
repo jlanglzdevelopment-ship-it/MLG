@@ -59,6 +59,8 @@ export class ArticuloForm implements OnDestroy {
 
   /** Al crear se llena en cuanto la API guarda el artículo, por si después falla la imagen. */
   private id = this.articulo?.id;
+  /** Stock guardado que conoce el formulario; se actualiza al guardar, por si después falla la imagen. */
+  private stockAnterior = this.articulo?.stock ?? 0;
   private imagen?: File;
 
   protected readonly form = inject(NonNullableFormBuilder).group({
@@ -105,8 +107,11 @@ export class ArticuloForm implements OnDestroy {
     this.error.set('');
     const datos = this.form.getRawValue() as GuardarArticulo;
     try {
-      if (this.id) await firstValueFrom(this.articulos.actualizar(this.id, datos));
-      else this.id = (await firstValueFrom(this.articulos.crear(datos))).id;
+      if (this.id) {
+        const { stockAnterior } = this;
+        await firstValueFrom(this.articulos.actualizar(this.id, { ...datos, stockAnterior }));
+      } else this.id = (await firstValueFrom(this.articulos.crear(datos))).id;
+      this.stockAnterior = datos.stock;
 
       if (this.imagen) await firstValueFrom(this.articulos.cambiarImagen(this.id, this.imagen));
       this.dialogo.close('Artículo guardado');

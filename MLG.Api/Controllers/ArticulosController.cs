@@ -38,7 +38,7 @@ public class ArticulosController(ArticuloService articulos) : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<IActionResult> Actualizar(int id, GuardarArticuloDto datos) =>
+    public async Task<IActionResult> Actualizar(int id, EditarArticuloDto datos) =>
         await articulos.ActualizarAsync(id, datos) ? NoContent() : NotFound();
 
     [HttpDelete("{id:int}")]

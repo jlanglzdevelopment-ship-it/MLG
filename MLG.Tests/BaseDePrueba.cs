@@ -16,6 +16,7 @@ public sealed class BaseDePrueba : IDisposable
     public ClienteService Clientes { get; }
     public AuthService Auth { get; }
     public CompraService Compras { get; }
+    public ArticuloService Articulos { get; }
 
     public BaseDePrueba()
     {
@@ -27,6 +28,7 @@ public sealed class BaseDePrueba : IDisposable
         Clientes = new ClienteService(Db, hasher);
         Auth = new AuthService(Db, hasher, new PasswordHasher<Usuario>(), Clientes);
         Compras = new CompraService(Db);
+        Articulos = new ArticuloService(Db, new ImagenService(Path.GetTempPath()));
     }
 
     public Task<ClienteDto> CrearClienteAsync(string correo = "ana@test.com", string contrasena = "contrasena-1") =>

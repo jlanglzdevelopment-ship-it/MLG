@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map } from 'rxjs';
 
-import { Articulo, GuardarArticulo } from './modelos';
+import { Articulo, EditarArticulo, GuardarArticulo } from './modelos';
 
 @Injectable({ providedIn: 'root' })
 export class ArticulosService {
@@ -22,7 +22,7 @@ export class ArticulosService {
     return this.http.post<Articulo>(this.url, datos);
   }
 
-  actualizar(id: number, datos: GuardarArticulo) {
+  actualizar(id: number, datos: EditarArticulo) {
     return this.http.put<void>(`${this.url}/${id}`, datos);
   }
 

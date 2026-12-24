@@ -6,6 +6,70 @@ tiendas, artículos y clientes, login de administrador y de cliente, y carrito d
 **Tecnologías:** ASP.NET Core 8, Entity Framework Core 8, SQL Server, JWT, Swagger, Angular 21, Angular Material y
 Bootstrap 5.
 
+## Cómo se comunican los servicios
+
+Son dos procesos y una base de datos:
+
+```mermaid
+flowchart TB
+    subgraph NAV["Navegador"]
+        APP["Aplicación Angular<br/>login, catálogo, carrito y CRUD"]
+        LS[("localStorage<br/>JWT y carrito")]
+        APP <--> LS
+    end
+
+    subgraph FRONT["Proceso 1: MLG.Front, puerto 4200"]
+        NG["Servidor de desarrollo de Angular<br/>entrega la aplicación y hace de proxy"]
+    end
+
+    subgraph BACK["Proceso 2: API .NET 8, puerto 5204"]
+        API["MLG.Api<br/>endpoints, JWT, roles y Swagger"]
+        BUS["MLG.Business<br/>reglas de negocio"]
+        DAT["MLG.Data<br/>Entity Framework Core y migraciones"]
+        API --> BUS --> DAT
+    end
+
+    SQL[("SQL Server<br/>base MLG")]
+    IMG[("Carpeta wwwroot/imagenes<br/>fotos de los artículos")]
+
+    APP -->|"HTTP"| NG
+    NG -->|"proxy de /api y /imagenes"| API
+    DAT -->|"SQL"| SQL
+    BUS -->|"guarda y borra"| IMG
+```
+
+`MLG.Entities` no aparece porque no se comunica con nadie: son las clases que comparten `MLG.Business` y `MLG.Data`.
+
+Así viaja una compra, de la sesión al stock:
+
+```mermaid
+sequenceDiagram
+    actor C as Cliente
+    participant F as Front (Angular)
+    participant A as API (.NET)
+    participant B as SQL Server
+
+    C->>F: Agrega artículos
+    Note over F: El carrito se guarda en el navegador
+    C->>F: Inicia sesión
+    F->>A: POST /api/auth/login
+    A->>B: Busca el correo
+    A-->>F: JWT con id y rol, válido 2 horas
+    C->>F: Confirma la compra
+    F->>A: POST /api/compras con el JWT
+    Note over A: Valida el JWT y el rol cliente
+    A->>B: Descuenta el stock, si alcanza
+    alt Hay stock de todo
+        A->>B: Registra la compra con su precio
+        A-->>F: 204
+        F-->>C: Compra confirmada
+    else Falta stock de algún artículo
+        A->>B: Deshace todo
+        A-->>F: 409 con los artículos que faltan
+        F-->>C: Muestra el motivo y conserva el carrito
+    end
+```
+
 ## Requisitos
 
 | Herramienta | Versión |
@@ -95,8 +159,8 @@ porque es la versión que pide la vacante.
 dotnet test
 ```
 
-Cubren login, administrador, cambio de acceso, compra y stock. Usan SQLite en memoria, así que no necesitan SQL Server. El front no tiene
-pruebas automatizadas.
+Cubren login, administrador, cambio de acceso, compra y stock. Usan SQLite en memoria, así que no necesitan SQL
+Server. El front no tiene pruebas automatizadas.
 
 ## Uso de Claude Code
 

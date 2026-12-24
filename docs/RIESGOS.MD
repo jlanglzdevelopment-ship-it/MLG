@@ -9,24 +9,22 @@ simplificaciones aceptadas, pero habría que atenderlos antes de usarlo en produ
 
 | # | Riesgo | Consecuencia | Qué hacer | Estado |
 |---|---|---|---|---|
-| 2 | No hay límite de intentos de login | Se pueden probar contraseñas sin freno | Limitar intentos por correo e IP (`AddRateLimiter`) | Abierto |
-| 3 | Cambiar la contraseña no cierra las sesiones abiertas | Un token robado sirve hasta que venza (2 horas) | Guardar una versión de sesión en el cliente y validarla | Abierto |
+| 2 | No hay límite de intentos de login | Se pueden probar contraseñas sin freno | Limitar intentos por correo e IP (`AddRateLimiter`) | Aceptado |
+| 3 | Cambiar la contraseña no cierra las sesiones abiertas | Un token robado sirve hasta que venza (2 horas) | Guardar una versión de sesión en el cliente y validarla | Aceptado |
 | 4 | No se confirma el correo al dar de alta un cliente | El administrador puede registrar por error un correo ajeno | Confirmar por correo | Aceptado |
 | 6 | La clave JWT de desarrollo está en el repositorio | Si se usa en otro entorno, cualquiera puede falsificar sesiones | Configurar `Jwt:Clave` propia; fuera de desarrollo la API no arranca sin ella | Aceptado |
-| 7 | La imagen se valida por extensión, no por contenido | Se puede guardar un archivo que no es imagen | Revisar la firma del archivo | Abierto |
-| 17 | Las herramientas de compilación de Angular tienen vulnerabilidades reportadas por `npm audit` (18: 13 moderadas y 5 altas) | Afectan al equipo de desarrollo; las dependencias que llegan al navegador tienen 0 | Actualizar Angular CLI cuando publique la corrección; `npm audit fix` no las resuelve | Abierto |
+| 7 | La imagen se valida por extensión, no por contenido | Se puede guardar un archivo que no es imagen | Revisar la firma del archivo | Aceptado |
+| 17 | Las herramientas de compilación de Angular tienen vulnerabilidades reportadas por `npm audit` (18: 13 moderadas y 5 altas) | Afectan al equipo de desarrollo; las dependencias que llegan al navegador tienen 0 | Actualizar Angular CLI cuando publique la corrección; `npm audit fix` no las resuelve | Aceptado |
 | 18 | El front guarda el JWT en `localStorage` | Un script malicioso en la página podría leerlo | Usar una cookie `HttpOnly` | Aceptado |
-| 19 | El cambio de correo y contraseña existe en la API, pero no tiene pantalla | El cliente solo puede cambiarlos desde Swagger | Agregar la pantalla | Abierto |
+| 19 | El cambio de correo y contraseña existe en la API, pero no tiene pantalla | El cliente solo puede cambiarlos desde Swagger | Agregar la pantalla | Aceptado |
 | 21 | La contraseña del administrador es débil, está en el repositorio y no se puede cambiar desde la aplicación | Quien la conozca controla los CRUD y ve los datos de los clientes | Tomarla de la configuración y permitir cambiarla | Aceptado |
 
 ## Datos
 
 | # | Riesgo | Consecuencia | Qué hacer | Estado |
 |---|---|---|---|---|
-| 10 | Editar un artículo escribe el stock completo | Si alguien compra mientras se edita, el descuento se pierde | Control de concurrencia (`rowversion`) o ajustar el stock por diferencia | Abierto |
-| 11 | Dos altas simultáneas con el mismo correo o código | La base lo impide, pero una recibe un error 500 en lugar del mensaje | Traducir el error de índice único a 409 | Abierto |
-| 16 | El precio puede cambiar mientras el artículo está en el carrito | Se cobra el precio vigente al confirmar, que puede no ser el que vio el cliente | Enviar el precio visto y avisar si cambió | Abierto |
-| 20 | Si se pierde la respuesta al confirmar, el carrito no se vacía | El cliente puede confirmar otra vez y comprar doble | Enviar un identificador único por compra y rechazar el repetido | Abierto |
+| 16 | El precio puede cambiar mientras el artículo está en el carrito | Se cobra el precio vigente al confirmar, que puede no ser el que vio el cliente | Enviar el precio visto y avisar si cambió | Aceptado |
+| 20 | Si se pierde la respuesta al confirmar, el carrito no se vacía | El cliente puede confirmar otra vez y comprar doble | Enviar un identificador único por compra y rechazar el repetido | Aceptado |
 
 ## Operación
 

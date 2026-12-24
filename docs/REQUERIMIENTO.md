@@ -1,6 +1,6 @@
 # Requerimiento: Examen Desarrollador .NET (Master Loyalty Group)
 
-Fuente: `entrevista/Examen_Desarrollador .NET.docx`. Las secciones 1 a 4 recogen lo que pide el documento.
+Fuente: `entrevista/Examen_Desarrollador .NET.docx` (no se versiona). Las secciones 1 a 4 recogen lo que pide el documento.
 Las secciones 5 y 6 son decisiones y observaciones propias; **no** forman parte del examen.
 
 ## 1. Entrega
@@ -72,7 +72,7 @@ conocimientos indispensables de la vacante (`VACANTE.md`, privado; no se entrega
 | Imagen del artículo | Carpeta local de la API; en la base se guarda solo la ruta |
 | Carrito | Al confirmarlo se registra la compra del cliente, con el precio pagado, y se descuenta el stock |
 | Documentación de la API | Swagger/OpenAPI |
-| Pruebas unitarias | Pocas, sobre carrito, stock y login |
+| Pruebas unitarias | Pocas, sobre compra, stock y login |
 | Control de versiones | Git |
 | Forma de trabajo | Desarrollo de punta a punta con Claude Code, declarado con transparencia en la documentación |
 
@@ -84,15 +84,15 @@ conocimientos indispensables de la vacante (`VACANTE.md`, privado; no se entrega
 
 **Huecos del enunciado que resuelve el diseño**
 
-- **Llaves:** no se mencionan llaves primarias ni foráneas.
-- **Cantidad comprada:** la relación cliente - artículo solo tiene fecha; el carrito necesita guardar cantidad.
+- **Llaves:** no se mencionan llaves primarias ni foráneas; se agregan.
+- **Cantidad comprada:** la relación cliente - artículo solo tiene fecha; se agregan la cantidad y el precio pagado.
 - **Stock insuficiente:** no se dice qué pasa si no alcanza al confirmar el carrito; se rechaza la compra completa.
-- **Fecha en artículo - tienda:** no se explica qué representa.
+- **Fecha en artículo - tienda:** no se explica qué representa; se usa la de asignación.
 - **"Implementar una interfaz":** se lee como interfaz de usuario, aunque podría referirse a interfaces de C#.
 
 **Entorno**
 
 - Quien ejecute el proyecto necesita SQL Server y un usuario con permiso para crear bases.
-- El equipo tiene varios SDK de .NET; un `global.json` debe fijar el 8.
+- El equipo tiene varios SDK de .NET; `global.json` fija el 8.
 - Angular 21 funciona con el Node instalado (20.19 o 22.14, administrados con nvm).
 - Hay SQL Server LocalDB para desarrollo.

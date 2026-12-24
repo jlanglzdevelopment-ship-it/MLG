@@ -6,13 +6,13 @@ Criterio: es un proyecto sencillo; se usa lo mínimo que cumple el examen.
 
 ```text
 MLG/
-├── README.md              Cómo ejecutarlo, decisiones y papel de Claude Code
+├── README.md              Cómo ejecutarlo, diagramas, decisiones y papel de Claude Code
 ├── MLG.sln
 ├── global.json            Fija el SDK de .NET 8
 ├── nuget.config           Solo nuget.org como origen de paquetes
 ├── .gitignore
 ├── CLAUDE.md              Guía para Claude Code
-├── docs/                  Requerimiento, arquitectura y riesgos
+├── docs/                  Requerimiento, arquitectura, decisiones (ADR) y riesgos
 │
 ├── MLG.Entities/          Usuario, Cliente, Tienda, Articulo, ArticuloTienda, ClienteArticulo
 ├── MLG.Data/              MlgDbContext y Migrations/
@@ -25,7 +25,7 @@ MLG/
 │       ├── pages/         tiendas, articulos, clientes, login, catalogo, carrito
 │       └── services/      Llamadas a la API, sesión y carrito
 │
-└── MLG.Tests/             Pruebas de compra, stock y login
+└── MLG.Tests/             Pruebas de compra, edición de stock y login
 ```
 
 ## Capas
@@ -54,6 +54,8 @@ petición, llama a Business y responde. También configura JWT, Swagger y la eje
   lo vacía.
 - **Compra:** se compra todo el carrito o nada; si falta stock, la API dice de qué artículos. El stock se valida
   y se descuenta en un solo `UPDATE`, para que dos compras simultáneas no vendan la misma pieza.
+- **Edición del stock:** `PUT /api/articulos/{id}` recibe también `stockAnterior`, el que vio quien edita. Si no lo
+  cambió, el stock no se toca; si lo cambió y ya hubo otra modificación, la API responde 409 con el stock vigente.
 - **Precio de la compra:** `ClienteArticulo` guarda el precio unitario vigente al confirmar; editar el artículo no
   altera las compras anteriores.
 - **Relaciones:** `ArticuloTienda` usa como llave el par artículo-tienda; su fecha es la de asignación.
@@ -85,7 +87,8 @@ petición, llama a Business y responde. También configura JWT, Swagger y la eje
 - **Pruebas:** usan SQLite en memoria para ejecutarse sin SQL Server.
 - **Compras del cliente:** `GET /api/clientes/{id}/compras` muestra la relación cliente - artículo.
 - **Errores:** 400 para datos inválidos, 404 si no existe y 409 si se incumple una regla de negocio
-  (`ReglaNegocioException`), con el mensaje para el usuario en `detail`.
+  (`ReglaNegocioException`), con el mensaje para el usuario en `detail`. También es 409 un duplicado que solo detecta
+  el índice único de la base, por dos altas simultáneas.
 - **Fechas:** se guardan en UTC.
 - **Bootstrap 5 y Angular Material:** Material pone los componentes (tablas, formularios, diálogos). De Bootstrap se
   cargan solo la rejilla y las utilidades; sus estilos base chocan con los de Material.
@@ -110,3 +113,4 @@ Cada pieza se termina, se prueba y se documenta antes de pasar a la siguiente.
 10. [x] **Entrega:** README y prueba completa desde cero.
 11. [x] **Administrador:** usuario, permisos por rol y login como página inicial.
 12. [x] **Aspecto del front:** tema, estructura de página, CRUD y compra.
+13. [x] **Auditoría:** recorrido del README desde cero, consistencia de los documentos y cierre de riesgos.

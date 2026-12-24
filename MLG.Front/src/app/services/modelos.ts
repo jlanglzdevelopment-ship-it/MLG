@@ -30,6 +30,9 @@ export interface GuardarArticulo {
   tiendaIds: number[];
 }
 
+/** stockAnterior: el que vio quien edita; si ya cambió, la API no lo sobrescribe. */
+export type EditarArticulo = GuardarArticulo & { stockAnterior: number };
+
 export interface Cliente {
   id: number;
   nombre: string;
