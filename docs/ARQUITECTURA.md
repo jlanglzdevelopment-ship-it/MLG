@@ -89,7 +89,7 @@ petición, llama a Business y responde. También configura JWT, Swagger y la eje
 Cada pieza se termina, se prueba y se documenta antes de pasar a la siguiente.
 
 1. [x] **Base:** git, `.gitignore`, `global.json`, `nuget.config`, solución y proyectos vacíos que compilan.
-2. [ ] **Base de datos:** entidades, `DbContext` y migración inicial; la base se crea al arrancar la API.
+2. [x] **Base de datos:** entidades, `DbContext` y migración inicial; la base se crea al arrancar la API.
 3. [ ] **CRUD de Tienda:** servicio, controlador y Swagger.
 4. [ ] **CRUD de Artículo**, con su relación con tienda.
 5. [ ] **CRUD de Cliente**, con su relación cliente - artículo.

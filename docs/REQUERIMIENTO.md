@@ -42,7 +42,7 @@ Tres tablas con sus relaciones correspondientes. El enunciado permite "realizar 
 
 ## 4. Funcionalidad
 
-- [ ] **Base de datos** con las tablas y relaciones de la sección 3 (punto 1).
+- [x] **Base de datos** con las tablas y relaciones de la sección 3 (punto 1).
 - [ ] **Solución en 4 capas** en ASP.NET Core, con front de preferencia en Angular (punto 2).
 - [ ] **CRUD de Tienda** (punto 3).
 - [ ] **CRUD de Artículo**, con su relación con tienda (punto 3).
