@@ -1,7 +1,9 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MLG.Api;
 using MLG.Business;
 using MLG.Data;
+using MLG.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +11,8 @@ builder.Services.AddDbContext<MlgDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("MLG")));
 builder.Services.AddScoped<TiendaService>();
 builder.Services.AddScoped<ArticuloService>();
+builder.Services.AddScoped<ClienteService>();
+builder.Services.AddSingleton<IPasswordHasher<Cliente>, PasswordHasher<Cliente>>();
 builder.Services.AddSingleton(new ImagenService(
     Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "imagenes")));
 

@@ -92,7 +92,7 @@ Cada pieza se termina, se prueba y se documenta antes de pasar a la siguiente.
 2. [x] **Base de datos:** entidades, `DbContext` y migración inicial; la base se crea al arrancar la API.
 3. [x] **CRUD de Tienda:** servicio, controlador y Swagger.
 4. [x] **CRUD de Artículo**, con su relación con tienda.
-5. [ ] **CRUD de Cliente**, con su relación cliente - artículo.
+5. [x] **CRUD de Cliente**, con su relación cliente - artículo.
 6. [ ] **Autenticación:** login y JWT, con sus pruebas.
 7. [ ] **Compra:** validación y descuento de stock, con sus pruebas.
 8. [ ] **Front, CRUD:** proyecto Angular y páginas de tiendas, artículos y clientes.
