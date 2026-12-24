@@ -1,0 +1,24 @@
+<header>
+  <div class="container d-flex flex-wrap align-items-end column-gap-5">
+    <span class="marca">Tiendas MLG</span>
+    <nav mat-tab-nav-bar [tabPanel]="panel" mat-stretch-tabs="false" aria-label="Secciones">
+      @for (seccion of secciones; track seccion.ruta) {
+        <a
+          mat-tab-link
+          [routerLink]="seccion.ruta"
+          routerLinkActive
+          #enlace="routerLinkActive"
+          [active]="enlace.isActive"
+        >
+          {{ seccion.nombre }}
+        </a>
+      }
+    </nav>
+  </div>
+</header>
+
+<mat-tab-nav-panel #panel>
+  <main class="container py-4">
+    <router-outlet />
+  </main>
+</mat-tab-nav-panel>

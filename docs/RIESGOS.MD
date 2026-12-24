@@ -17,6 +17,7 @@ simplificaciones aceptadas, pero habría que atenderlos antes de usarlo en produ
 | 6 | La clave JWT de desarrollo está en el repositorio | Si se usa en otro entorno, cualquiera puede falsificar sesiones | Configurar `Jwt:Clave` propia; fuera de desarrollo la API no arranca sin ella | Aceptado |
 | 7 | La imagen se valida por extensión, no por contenido | Se puede guardar un archivo que no es imagen | Revisar la firma del archivo | Abierto |
 | 8 | Subir imágenes no requiere sesión | Alguien puede llenar el disco (hasta 5 MB por artículo) | Se resuelve con el riesgo 1 | Aceptado |
+| 17 | Las herramientas de compilación de Angular tienen vulnerabilidades reportadas por `npm audit` (18: 13 moderadas y 5 altas) | Afectan al equipo de desarrollo; las dependencias que llegan al navegador tienen 0 | Actualizar Angular CLI cuando publique la corrección; `npm audit fix` no las resuelve | Abierto |
 
 ## Datos
 

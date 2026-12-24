@@ -1,0 +1,110 @@
+// Material pone los componentes; de Bootstrap solo se cargan la rejilla y las utilidades (ver angular.json),
+// para que sus estilos base no choquen con los de Material.
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: mat.$azure-palette,
+      typography: 'Figtree Variable',
+      density: 0,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      primary: #23408e,
+      on-primary: #ffffff,
+      secondary-container: #dde5fb,
+      on-secondary-container: #16295c,
+      surface: #ffffff,
+      background: #eef2f7,
+      on-surface: #172033,
+      on-surface-variant: #4c5870,
+      outline-variant: #d5dce8,
+      error: #b3261e,
+    )
+  );
+
+  --etiqueta: #ffd43b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--mat-sys-background);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+// El precio se ve como la etiqueta de anaquel de una tienda.
+.precio {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 3px;
+  background: var(--etiqueta);
+  color: #172033;
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.panel {
+  overflow-x: auto;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 6px;
+  background: var(--mat-sys-surface);
+}
+
+.numero {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.acciones {
+  width: 1%;
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.vacio {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.error {
+  margin: 0;
+  color: var(--mat-sys-error);
+  font-weight: 600;
+}
+
+// En móvil la tabla se compacta para que las acciones queden a la vista.
+@media (max-width: 575.98px) {
+  .panel .mat-mdc-cell,
+  .panel .mat-mdc-header-cell,
+  .panel .mat-mdc-footer-cell {
+    padding: 0.5rem;
+  }
+
+  .acciones .mat-mdc-icon-button {
+    display: block;
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,54 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <h1>Tiendas</h1>
+  <button mat-flat-button (click)="editar()">
+    <mat-icon>add</mat-icon>
+    Agregar tienda
+  </button>
+</div>
+
+@if (error()) {
+  <div class="panel vacio" role="alert">
+    <p class="error mb-3">{{ error() }}</p>
+    <button mat-stroked-button (click)="cargar()">Reintentar</button>
+  </div>
+} @else if (registros(); as lista) {
+  <div class="panel">
+    @if (lista.length === 0) {
+      <p class="vacio m-0">Aún no hay tiendas. Agrega la primera para poder asignarle artículos.</p>
+    } @else {
+      <table mat-table [dataSource]="lista">
+        <ng-container matColumnDef="sucursal">
+          <th mat-header-cell *matHeaderCellDef>Sucursal</th>
+          <td mat-cell *matCellDef="let tienda" class="fw-semibold">{{ tienda.sucursal }}</td>
+        </ng-container>
+        <ng-container matColumnDef="direccion">
+          <th mat-header-cell *matHeaderCellDef>Dirección</th>
+          <td mat-cell *matCellDef="let tienda">{{ tienda.direccion }}</td>
+        </ng-container>
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef class="acciones">Acciones</th>
+          <td mat-cell *matCellDef="let tienda" class="acciones">
+            <button
+              mat-icon-button
+              (click)="editar(tienda)"
+              [attr.aria-label]="'Editar ' + tienda.sucursal"
+            >
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              (click)="eliminar(tienda)"
+              [attr.aria-label]="'Eliminar ' + tienda.sucursal"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
+      </table>
+    }
+  </div>
+} @else {
+  <mat-progress-bar mode="indeterminate" aria-label="Cargando" />
+}

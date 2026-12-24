@@ -1,0 +1,87 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <h1>Artículos</h1>
+  <button mat-flat-button (click)="editar()">
+    <mat-icon>add</mat-icon>
+    Agregar artículo
+  </button>
+</div>
+
+@if (error()) {
+  <div class="panel vacio" role="alert">
+    <p class="error mb-3">{{ error() }}</p>
+    <button mat-stroked-button (click)="cargar()">Reintentar</button>
+  </div>
+} @else if (registros(); as lista) {
+  <div class="panel">
+    @if (lista.length === 0) {
+      <p class="vacio m-0">Aún no hay artículos. Agrega el primero con su precio y su stock.</p>
+    } @else {
+      <table mat-table [dataSource]="lista">
+        <ng-container matColumnDef="imagen">
+          <th mat-header-cell *matHeaderCellDef class="d-none d-sm-table-cell">Imagen</th>
+          <td mat-cell *matCellDef="let articulo" class="d-none d-sm-table-cell">
+            @if (articulo.imagen) {
+              <img class="miniatura" [src]="articulo.imagen" [alt]="articulo.descripcion" />
+            } @else {
+              <span class="miniatura"
+                ><mat-icon aria-label="Sin imagen">image_not_supported</mat-icon></span
+              >
+            }
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="articulo">
+          <th mat-header-cell *matHeaderCellDef>Artículo</th>
+          <td mat-cell *matCellDef="let articulo">
+            <div class="fw-semibold">{{ articulo.descripcion }}</div>
+            <div>{{ articulo.codigo }}</div>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="precio">
+          <th mat-header-cell *matHeaderCellDef class="numero">Precio</th>
+          <td mat-cell *matCellDef="let articulo" class="numero">
+            <span class="precio">{{ articulo.precio | currency }}</span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="stock">
+          <th mat-header-cell *matHeaderCellDef class="numero">Stock</th>
+          <td mat-cell *matCellDef="let articulo" class="numero">
+            @if (articulo.stock > 0) {
+              {{ articulo.stock }}
+            } @else {
+              <span class="error">Agotado</span>
+            }
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="tiendas">
+          <th mat-header-cell *matHeaderCellDef class="d-none d-md-table-cell">Tiendas</th>
+          <td mat-cell *matCellDef="let articulo" class="d-none d-md-table-cell">
+            {{ nombresTiendas(articulo) }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef class="acciones">Acciones</th>
+          <td mat-cell *matCellDef="let articulo" class="acciones">
+            <button
+              mat-icon-button
+              (click)="editar(articulo)"
+              [attr.aria-label]="'Editar ' + articulo.descripcion"
+            >
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              (click)="eliminar(articulo)"
+              [attr.aria-label]="'Eliminar ' + articulo.descripcion"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
+      </table>
+    }
+  </div>
+} @else {
+  <mat-progress-bar mode="indeterminate" aria-label="Cargando" />
+}

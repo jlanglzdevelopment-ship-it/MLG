@@ -95,6 +95,6 @@ Cada pieza se termina, se prueba y se documenta antes de pasar a la siguiente.
 5. [x] **CRUD de Cliente**, con su relación cliente - artículo.
 6. [x] **Autenticación:** login y JWT, con sus pruebas.
 7. [x] **Compra:** validación y descuento de stock, con sus pruebas.
-8. [ ] **Front, CRUD:** proyecto Angular y páginas de tiendas, artículos y clientes.
+8. [x] **Front, CRUD:** proyecto Angular y páginas de tiendas, artículos y clientes.
 9. [ ] **Front, compra:** login, catálogo y carrito.
 10. [ ] **Entrega:** README y prueba completa desde cero.

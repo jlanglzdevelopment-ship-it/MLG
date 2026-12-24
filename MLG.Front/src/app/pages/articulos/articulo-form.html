@@ -1,0 +1,66 @@
+<form [formGroup]="form" (ngSubmit)="guardar()">
+  <h2 mat-dialog-title>{{ articulo ? 'Editar artículo' : 'Agregar artículo' }}</h2>
+  <mat-dialog-content class="pt-2">
+    <div class="row g-3">
+      <mat-form-field class="col-12 col-sm-5">
+        <mat-label>Código</mat-label>
+        <input matInput formControlName="codigo" maxlength="50" />
+        <mat-error>Escribe el código.</mat-error>
+      </mat-form-field>
+      <mat-form-field class="col-12 col-sm-7">
+        <mat-label>Descripción</mat-label>
+        <input matInput formControlName="descripcion" maxlength="250" />
+        <mat-error>Escribe la descripción.</mat-error>
+      </mat-form-field>
+      <mat-form-field class="col-6">
+        <mat-label>Precio</mat-label>
+        <span matTextPrefix>$&nbsp;</span>
+        <input matInput type="number" formControlName="precio" min="0" step="0.01" />
+        <mat-error>Escribe un precio de 0 o más, con hasta dos decimales.</mat-error>
+      </mat-form-field>
+      <mat-form-field class="col-6">
+        <mat-label>Stock</mat-label>
+        <input matInput type="number" formControlName="stock" min="0" step="1" />
+        <mat-error>Escribe un número entero de 0 o más.</mat-error>
+      </mat-form-field>
+      <mat-form-field class="col-12">
+        <mat-label>Tiendas donde se vende</mat-label>
+        <mat-select formControlName="tiendaIds" multiple>
+          @for (tienda of tiendas(); track tienda.id) {
+            <mat-option [value]="tienda.id">{{ tienda.sucursal }}</mat-option>
+          }
+        </mat-select>
+        @if (tiendas().length === 0) {
+          <mat-hint>No hay tiendas. Puedes guardar el artículo y asignarlas después.</mat-hint>
+        }
+      </mat-form-field>
+      <div class="col-12 d-flex align-items-center gap-3">
+        @if (vistaPrevia(); as imagen) {
+          <img class="vista-previa" [src]="imagen" alt="Imagen del artículo" />
+        }
+        <div>
+          <input
+            #selector
+            type="file"
+            class="d-none"
+            accept=".jpg,.jpeg,.png,.webp"
+            aria-label="Imagen del artículo"
+            (change)="elegirImagen(selector)"
+          />
+          <button mat-stroked-button type="button" (click)="selector.click()">
+            <mat-icon>image</mat-icon>
+            {{ vistaPrevia() ? 'Cambiar imagen' : 'Elegir imagen' }}
+          </button>
+          <div class="mt-1">JPG, PNG o WEBP de hasta 5 MB.</div>
+        </div>
+      </div>
+    </div>
+    @if (error()) {
+      <p class="error mt-3" role="alert">{{ error() }}</p>
+    }
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancelar</button>
+    <button mat-flat-button type="submit" [disabled]="guardando()">Guardar artículo</button>
+  </mat-dialog-actions>
+</form>
