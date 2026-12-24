@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using MLG.Api;
 using MLG.Business;
 using MLG.Data;
 
@@ -7,8 +8,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<MlgDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("MLG")));
 builder.Services.AddScoped<TiendaService>();
+builder.Services.AddScoped<ArticuloService>();
+builder.Services.AddSingleton(new ImagenService(
+    Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "imagenes")));
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options => options.Filters.Add<ReglaNegocioFilter>());
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -27,6 +31,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseStaticFiles();
 
 app.UseAuthorization();
 
