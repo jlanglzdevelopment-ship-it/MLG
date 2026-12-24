@@ -11,9 +11,20 @@
           [active]="enlace.isActive"
         >
           {{ seccion.nombre }}
+          @if (seccion.ruta === '/carrito' && carrito.piezas()) {
+            ({{ carrito.piezas() }})
+          }
         </a>
       }
     </nav>
+    <div class="cuenta ms-auto">
+      @if (sesion.actual(); as actual) {
+        <span>{{ actual.cliente.nombre }}</span>
+        <button mat-button (click)="cerrarSesion()">Cerrar sesión</button>
+      } @else {
+        <a mat-button routerLink="/login">Iniciar sesión</a>
+      }
+    </div>
   </div>
 </header>
 

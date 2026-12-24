@@ -1,0 +1,52 @@
+<h1 class="mb-4">Catálogo</h1>
+
+@if (error()) {
+  <div class="panel vacio" role="alert">
+    <p class="error mb-3">{{ error() }}</p>
+    <button mat-stroked-button (click)="cargar()">Reintentar</button>
+  </div>
+} @else if (articulos(); as lista) {
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+    @for (articulo of lista; track articulo.id) {
+      <div class="col">
+        <article class="panel h-100 d-flex flex-column">
+          @if (articulo.imagen) {
+            <img [src]="articulo.imagen" [alt]="articulo.descripcion" />
+          } @else {
+            <div class="sin-imagen">
+              <mat-icon aria-label="Sin imagen">image_not_supported</mat-icon>
+            </div>
+          }
+          <div class="d-flex flex-column flex-grow-1 align-items-start gap-2 p-3">
+            <span class="precio">{{ articulo.precio | currency }}</span>
+            <h2>{{ articulo.descripcion }}</h2>
+            <p class="detalle">{{ tiendas(articulo) }}</p>
+            @if (articulo.stock > 0) {
+              <p class="detalle">Disponibles: {{ articulo.stock }}</p>
+            } @else {
+              <p class="error">Agotado</p>
+            }
+            <button
+              mat-flat-button
+              class="w-100 mt-auto"
+              [disabled]="carrito.cantidadDe(articulo.id) >= articulo.stock"
+              (click)="agregar(articulo)"
+              [attr.aria-label]="'Agregar al carrito ' + articulo.descripcion"
+            >
+              Agregar al carrito
+            </button>
+            @if (carrito.cantidadDe(articulo.id); as cantidad) {
+              <p class="detalle">En tu carrito: {{ cantidad }}</p>
+            }
+          </div>
+        </article>
+      </div>
+    } @empty {
+      <div class="col w-100">
+        <p class="panel vacio m-0">Aún no hay artículos a la venta.</p>
+      </div>
+    }
+  </div>
+} @else {
+  <mat-progress-bar mode="indeterminate" aria-label="Cargando" />
+}

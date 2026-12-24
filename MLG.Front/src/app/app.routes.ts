@@ -1,7 +1,22 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'articulos' },
+  { path: '', pathMatch: 'full', redirectTo: 'catalogo' },
+  {
+    path: 'catalogo',
+    title: 'Catálogo',
+    loadComponent: () => import('./pages/catalogo/catalogo').then((m) => m.Catalogo),
+  },
+  {
+    path: 'carrito',
+    title: 'Carrito',
+    loadComponent: () => import('./pages/carrito/carrito').then((m) => m.Carrito),
+  },
+  {
+    path: 'login',
+    title: 'Iniciar sesión',
+    loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+  },
   {
     path: 'tiendas',
     title: 'Tiendas',
@@ -17,5 +32,5 @@ export const routes: Routes = [
     title: 'Clientes',
     loadComponent: () => import('./pages/clientes/clientes').then((m) => m.Clientes),
   },
-  { path: '**', redirectTo: 'articulos' },
+  { path: '**', redirectTo: 'catalogo' },
 ];

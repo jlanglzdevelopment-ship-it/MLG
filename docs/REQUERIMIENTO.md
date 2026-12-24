@@ -49,7 +49,7 @@ Tres tablas con sus relaciones correspondientes. El enunciado permite "realizar 
 - [x] **CRUD de Cliente**, con su relación cliente - artículo (punto 3).
 - [x] **Interfaz** para utilizar los CRUD (punto 3).
 - [x] **Autenticación**: login del cliente (punto 4).
-- [ ] **Carrito** para que el cliente compre un artículo y la compra quede relacionada (punto 5).
+- [x] **Carrito** para que el cliente compre un artículo y la compra quede relacionada (punto 5).
 
 ## 5. Decisiones (propias, no vienen en el examen)
 

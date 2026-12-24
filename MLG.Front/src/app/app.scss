@@ -14,3 +14,19 @@ header {
 nav {
   --mat-tab-divider-height: 0;
 }
+
+.cuenta {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 48px;
+  font-weight: 600;
+}
+
+// En móvil las secciones ocupan su propia fila, debajo de la marca y la cuenta.
+@media (max-width: 767.98px) {
+  nav {
+    order: 1;
+    width: 100%;
+  }
+}

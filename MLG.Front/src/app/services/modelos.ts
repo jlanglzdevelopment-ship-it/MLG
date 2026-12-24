@@ -51,3 +51,14 @@ export interface Compra {
   precioUnitario: number;
   fecha: string;
 }
+
+export interface Sesion {
+  token: string;
+  expira: string;
+  cliente: Cliente;
+}
+
+export interface ArticuloCarrito {
+  articuloId: number;
+  cantidad: number;
+}

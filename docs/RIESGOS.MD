@@ -18,6 +18,8 @@ simplificaciones aceptadas, pero habría que atenderlos antes de usarlo en produ
 | 7 | La imagen se valida por extensión, no por contenido | Se puede guardar un archivo que no es imagen | Revisar la firma del archivo | Abierto |
 | 8 | Subir imágenes no requiere sesión | Alguien puede llenar el disco (hasta 5 MB por artículo) | Se resuelve con el riesgo 1 | Aceptado |
 | 17 | Las herramientas de compilación de Angular tienen vulnerabilidades reportadas por `npm audit` (18: 13 moderadas y 5 altas) | Afectan al equipo de desarrollo; las dependencias que llegan al navegador tienen 0 | Actualizar Angular CLI cuando publique la corrección; `npm audit fix` no las resuelve | Abierto |
+| 18 | El front guarda el JWT en `localStorage` | Un script malicioso en la página podría leerlo | Usar una cookie `HttpOnly` | Aceptado |
+| 19 | El cambio de correo y contraseña existe en la API, pero no tiene pantalla | El cliente solo puede cambiarlos desde Swagger | Agregar la pantalla | Abierto |
 
 ## Datos
 
@@ -26,6 +28,7 @@ simplificaciones aceptadas, pero habría que atenderlos antes de usarlo en produ
 | 10 | Editar un artículo escribe el stock completo | Si alguien compra mientras se edita, el descuento se pierde | Control de concurrencia (`rowversion`) o ajustar el stock por diferencia | Abierto |
 | 11 | Dos altas simultáneas con el mismo correo o código | La base lo impide, pero una recibe un error 500 en lugar del mensaje | Traducir el error de índice único a 409 | Abierto |
 | 16 | El precio puede cambiar mientras el artículo está en el carrito | Se cobra el precio vigente al confirmar, que puede no ser el que vio el cliente | Enviar el precio visto y avisar si cambió | Abierto |
+| 20 | Si se pierde la respuesta al confirmar, el carrito no se vacía | El cliente puede confirmar otra vez y comprar doble | Enviar un identificador único por compra y rechazar el repetido | Abierto |
 
 ## Operación
 

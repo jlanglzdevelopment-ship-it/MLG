@@ -1,17 +1,33 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatTabsModule } from '@angular/material/tabs';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+
+import { CarritoService } from './services/carrito.service';
+import { SesionService } from './services/sesion.service';
 
 @Component({
   selector: 'app-root',
-  imports: [MatTabsModule, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [MatButtonModule, MatTabsModule, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
+  private readonly router = inject(Router);
+  protected readonly sesion = inject(SesionService);
+  protected readonly carrito = inject(CarritoService);
   protected readonly secciones = [
+    { ruta: '/catalogo', nombre: 'Catálogo' },
+    { ruta: '/carrito', nombre: 'Carrito' },
     { ruta: '/articulos', nombre: 'Artículos' },
     { ruta: '/tiendas', nombre: 'Tiendas' },
     { ruta: '/clientes', nombre: 'Clientes' },
   ];
+
+  /** También vacía el carrito, para que no lo herede quien use después este navegador. */
+  protected cerrarSesion() {
+    this.sesion.cerrar();
+    this.carrito.vaciar();
+    this.router.navigateByUrl('/catalogo');
+  }
 }
