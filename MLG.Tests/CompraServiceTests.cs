@@ -88,6 +88,18 @@ public class CompraServiceTests : IDisposable
         Assert.Equal(5, await StockAsync(articulo));
     }
 
+    [Fact]
+    public async Task No_se_puede_comprar_un_articulo_sin_tienda()
+    {
+        var cliente = await _base.CrearClienteAsync();
+        var articulo = await _base.CrearArticuloAsync("A", stock: 5, enTienda: false);
+
+        var error = await Assert.ThrowsAsync<ReglaNegocioException>(() => ComprarAsync(cliente.Id, (articulo, 1)));
+
+        Assert.Contains("ya no está a la venta", error.Message);
+        Assert.Equal(5, await StockAsync(articulo));
+    }
+
     private Task<bool> ComprarAsync(int clienteId, params (int ArticuloId, int Cantidad)[] carrito) =>
         _base.Compras.ConfirmarAsync(clienteId, new ConfirmarCompraDto(
             carrito.Select(x => new ArticuloCarritoDto(x.ArticuloId, x.Cantidad)).ToList()));

@@ -17,6 +17,7 @@ builder.Services.AddScoped<ClienteService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<CompraService>();
 builder.Services.AddSingleton<IPasswordHasher<Cliente>, PasswordHasher<Cliente>>();
+builder.Services.AddSingleton<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 builder.Services.AddSingleton(new ImagenService(
     Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "imagenes")));
 
@@ -26,6 +27,7 @@ builder.Services.AddSingleton(tokens);
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
 {
     options.MapInboundClaims = false;
+    options.TokenValidationParameters.RoleClaimType = TokenService.ClaimRol;
     options.TokenValidationParameters.IssuerSigningKey = tokens.Llave;
     // La misma API emite y valida el token: basta con la firma y la vigencia.
     options.TokenValidationParameters.ValidateIssuer = false;
@@ -50,10 +52,11 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
-// Crea la base si no existe y aplica las migraciones pendientes.
+// Crea la base si no existe y aplica las migraciones pendientes; después asegura el administrador.
 using (var scope = app.Services.CreateScope())
 {
     scope.ServiceProvider.GetRequiredService<MlgDbContext>().Database.Migrate();
+    await scope.ServiceProvider.GetRequiredService<AuthService>().CrearAdminAsync();
 }
 
 if (app.Environment.IsDevelopment())

@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { map } from 'rxjs';
 
 import { Articulo, GuardarArticulo } from './modelos';
 
@@ -10,6 +11,11 @@ export class ArticulosService {
 
   listar() {
     return this.http.get<Articulo[]>(this.url);
+  }
+
+  /** Lo que ven los clientes: solo se vende lo que ofrece al menos una tienda. */
+  listarEnVenta() {
+    return this.listar().pipe(map((articulos) => articulos.filter((a) => a.tiendas.length > 0)));
   }
 
   crear(datos: GuardarArticulo) {

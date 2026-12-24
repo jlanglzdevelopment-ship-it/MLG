@@ -7,6 +7,7 @@ namespace MLG.Data;
 public class MlgDbContext(DbContextOptions<MlgDbContext> options) : DbContext(options)
 {
     public DbSet<Cliente> Clientes => Set<Cliente>();
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
     public DbSet<Tienda> Tiendas => Set<Tienda>();
     public DbSet<Articulo> Articulos => Set<Articulo>();
     public DbSet<ArticuloTienda> ArticuloTienda => Set<ArticuloTienda>();
@@ -30,6 +31,13 @@ public class MlgDbContext(DbContextOptions<MlgDbContext> options) : DbContext(op
             e.Property(c => c.Correo).HasMaxLength(256);
             e.Property(c => c.PasswordHash).HasMaxLength(256);
             e.HasIndex(c => c.Correo).IsUnique();
+        });
+
+        modelBuilder.Entity<Usuario>(e =>
+        {
+            e.Property(u => u.Correo).HasMaxLength(256);
+            e.Property(u => u.PasswordHash).HasMaxLength(256);
+            e.HasIndex(u => u.Correo).IsUnique();
         });
 
         modelBuilder.Entity<Tienda>(e =>

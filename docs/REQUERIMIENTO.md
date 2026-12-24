@@ -64,8 +64,11 @@ conocimientos indispensables de la vacante (`VACANTE.md`, privado; no se entrega
 | Acceso a datos | Entity Framework Core |
 | Creación de la base | Automática: la API aplica las migraciones al arrancar |
 | Tabla Clientes | Se agregan correo y hash de la contraseña, necesarios para el login |
-| Autenticación | Login con correo y contraseña, que entrega un JWT. Sin registro público, porque el examen no lo pide: el cliente se da de alta en el CRUD de Clientes |
-| Permisos | Los CRUD no requieren sesión ni rol administrador; el carrito y la compra exigen el JWT del cliente. El correo y la contraseña solo los cambia el propio cliente |
+| Autenticación | Login con correo y contraseña, que entrega un JWT. Sin registro público, porque el examen no lo pide: el administrador da de alta al cliente en el CRUD de Clientes |
+| Administrador | Un solo usuario, `admin@mlg.com`, en la tabla `Usuarios`; se crea al arrancar la API |
+| Permisos | Los CRUD exigen el rol administrador, que no compra. El catálogo y el carrito son públicos; confirmar la compra exige el JWT del cliente. El correo y la contraseña solo los cambia el propio cliente |
+| Página inicial | El login, con un enlace para ver el catálogo sin sesión |
+| Catálogo | Artículos de todas las tiendas en una lista. Un artículo sin tienda no se muestra ni se puede comprar |
 | Imagen del artículo | Carpeta local de la API; en la base se guarda solo la ruta |
 | Carrito | Al confirmarlo se registra la compra del cliente, con el precio pagado, y se descuenta el stock |
 | Documentación de la API | Swagger/OpenAPI |

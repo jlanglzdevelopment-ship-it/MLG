@@ -1,15 +1,22 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MLG.Business;
 
 namespace MLG.Api.Controllers;
 
 [ApiController]
+[Authorize(Roles = Roles.Admin)]
 [Route("api/articulos")]
+[ProducesResponseType(StatusCodes.Status401Unauthorized)]
+[ProducesResponseType(StatusCodes.Status403Forbidden)]
 public class ArticulosController(ArticuloService articulos) : ControllerBase
 {
+    /// <summary>Lista pública: la usa el catálogo, que no exige sesión.</summary>
+    [AllowAnonymous]
     [HttpGet]
     public Task<List<ArticuloDto>> Listar() => articulos.ListarAsync();
 
+    [AllowAnonymous]
     [HttpGet("{id:int}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

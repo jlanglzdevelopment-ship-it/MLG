@@ -1,7 +1,7 @@
 # Tiendas MLG
 
 Examen técnico para la posición de Desarrollador .NET en Master Loyalty Group: un pequeño e-commerce con CRUD de
-tiendas, artículos y clientes, login del cliente y carrito de compra.
+tiendas, artículos y clientes, login de administrador y de cliente, y carrito de compra.
 
 **Tecnologías:** ASP.NET Core 8, Entity Framework Core 8, SQL Server, JWT, Swagger, Angular 21, Angular Material y
 Bootstrap 5.
@@ -34,7 +34,11 @@ npm --prefix MLG.Front ci
 npm --prefix MLG.Front start
 ```
 
-La aplicación queda en <http://localhost:4200>.
+La aplicación queda en <http://localhost:4200> y abre en el login. El administrador se crea solo al arrancar la API:
+
+| Correo | Contraseña |
+|---|---|
+| `admin@mlg.com` | `admin` |
 
 ### Usar otro SQL Server
 
@@ -50,14 +54,16 @@ ese caso, usa una instancia en otro equipo o en un contenedor.
 
 ## Recorrido sugerido
 
-La base empieza vacía.
+La base empieza solo con el administrador.
 
-1. En **Tiendas**, agrega una tienda.
-2. En **Artículos**, agrega un artículo con precio, stock, imagen y su tienda.
-3. En **Clientes**, agrega un cliente con correo y contraseña.
-4. En **Catálogo**, agrega el artículo al carrito.
-5. En **Carrito**, inicia sesión con ese cliente y confirma la compra.
-6. En **Clientes**, abre las compras del cliente. En **Artículos**, comprueba que bajó el stock.
+1. Inicia sesión como administrador.
+2. En **Tiendas**, agrega una tienda.
+3. En **Artículos**, agrega un artículo con precio, stock, imagen y su tienda; sin tienda no sale en el catálogo.
+4. En **Clientes**, agrega un cliente con correo y contraseña. Cierra sesión.
+5. En el login, elige **Ver catálogo** y agrega el artículo al carrito.
+6. En **Carrito**, inicia sesión con ese cliente y confirma la compra. Cierra sesión.
+7. Entra otra vez como administrador: en **Clientes**, abre las compras del cliente; en **Artículos**, comprueba que
+   bajó el stock.
 
 ## Qué pide el examen y dónde está
 
@@ -74,8 +80,9 @@ La base empieza vacía.
 - **Compra todo o nada:** si falta stock de un artículo, se rechaza el carrito completo y se indica cuál es. El stock
   se valida y se descuenta en una sola instrucción, para no vender dos veces la misma pieza.
 - **Precio pagado:** se guarda con la compra; cambiar el artículo no altera el historial.
-- **CRUD públicos:** el examen solo pide login del cliente, así que no hay rol administrador. La compra sí exige sesión.
-- **Alta de clientes:** se hace en su CRUD; no hay registro público.
+- **Permisos:** los CRUD son solo del administrador, que no compra. El catálogo y el carrito son públicos; confirmar la
+  compra exige la sesión de un cliente. La API valida el rol, no solo el front.
+- **Alta de clientes:** la hace el administrador en su CRUD; no hay registro público.
 - **Sin repositorios ni interfaces por servicio:** no aportan en un proyecto de este tamaño.
 
 El detalle está en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md), y lo que falta para un uso real, en
@@ -88,7 +95,7 @@ porque es la versión que pide la vacante.
 dotnet test
 ```
 
-Cubren login, cambio de acceso, compra y stock. Usan SQLite en memoria, así que no necesitan SQL Server. El front no tiene
+Cubren login, administrador, cambio de acceso, compra y stock. Usan SQLite en memoria, así que no necesitan SQL Server. El front no tiene
 pruebas automatizadas.
 
 ## Uso de Claude Code

@@ -83,5 +83,7 @@ public class ClienteService(MlgDbContext db, IPasswordHasher<Cliente> hasher)
     {
         if (await db.Clientes.AnyAsync(c => c.Correo == correo && c.Id != id))
             throw new ReglaNegocioException("Ya existe un cliente con ese correo.");
+        if (await db.Usuarios.AnyAsync(u => u.Correo == correo))
+            throw new ReglaNegocioException("Ese correo está reservado.");
     }
 }

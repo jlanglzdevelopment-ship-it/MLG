@@ -55,7 +55,8 @@ export interface Compra {
 export interface Sesion {
   token: string;
   expira: string;
-  cliente: Cliente;
+  nombre: string;
+  rol: 'admin' | 'cliente';
 }
 
 export interface ArticuloCarrito {

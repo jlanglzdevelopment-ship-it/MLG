@@ -14,7 +14,7 @@ MLG/
 ├── CLAUDE.md              Guía para Claude Code
 ├── docs/                  Requerimiento, arquitectura y riesgos
 │
-├── MLG.Entities/          Cliente, Tienda, Articulo, ArticuloTienda, ClienteArticulo
+├── MLG.Entities/          Usuario, Cliente, Tienda, Articulo, ArticuloTienda, ClienteArticulo
 ├── MLG.Data/              MlgDbContext y Migrations/
 ├── MLG.Business/          Un servicio por tema y sus DTOs
 ├── MLG.Api/               Controllers y Program.cs
@@ -64,14 +64,22 @@ petición, llama a Business y responde. También configura JWT, Swagger y la eje
   `PUT /api/articulos/{id}/imagen`; la base guarda solo la ruta.
 - **Tiendas del artículo:** se envían en `tiendaIds` al crear o editar. Las que siguen asignadas conservan su
   fecha.
-- **Contraseña del cliente:** se guarda con el `PasswordHasher` de ASP.NET Core Identity, sin usar el resto de
+- **Artículo sin tienda:** no se vende. El catálogo no lo muestra y la compra lo rechaza; el administrador sí lo ve en
+  su CRUD.
+- **Administrador:** es el único registro de `Usuarios`, tabla aparte de `Clientes` porque no compra. Se crea al arrancar
+  la API (`AuthService.CrearAdminAsync`) y ningún cliente puede usar su correo.
+- **Permisos:** la API los valida por rol. Los CRUD exigen `admin`, salvo la consulta de artículos, que es pública porque la
+  usa el catálogo. La compra y el cambio de acceso exigen `cliente`: los ids de `Usuarios` y `Clientes` son
+  independientes y un token de administrador no debe operar como el cliente con su mismo id. En el front, los guards de
+  `permisos.ts` solo evitan mostrar páginas que la API rechazaría.
+- **Contraseñas:** se guardan con el `PasswordHasher` de ASP.NET Core Identity, sin usar el resto de
   Identity.
-- **Sesión:** el login devuelve un JWT que dura 2 horas y solo lleva el id del cliente. El front lo guarda en
+- **Sesión:** el login devuelve un JWT que dura 2 horas y solo lleva el id y el rol. El front lo guarda en
   el navegador, lo envía con un interceptor y cierra la sesión si la API responde 401.
-- **Sin registro público:** el examen solo pide el login. El cliente se da de alta en el CRUD de Clientes, con su
-  correo y contraseña.
-- **Correo y contraseña:** no están en el CRUD público, porque cualquiera podría apropiarse de una cuenta. Los
-  cambia el propio cliente en `PUT /api/auth/acceso`, con su sesión y su contraseña actual.
+- **Sin registro público:** el examen solo pide el login. El administrador da de alta al cliente en el CRUD de
+  Clientes, con su correo y contraseña.
+- **Correo y contraseña:** no se editan en el CRUD, para que nadie más se apropie de una cuenta. Los cambia el propio
+  cliente en `PUT /api/auth/acceso`, con su sesión y su contraseña actual.
 - **Clave del JWT:** `appsettings.Development.json` trae una pública, solo para desarrollo. Fuera de ese entorno
   hay que configurar `Jwt:Clave`; sin ella la API no arranca.
 - **Pruebas:** usan SQLite en memoria para ejecutarse sin SQL Server.
@@ -98,3 +106,4 @@ Cada pieza se termina, se prueba y se documenta antes de pasar a la siguiente.
 8. [x] **Front, CRUD:** proyecto Angular y páginas de tiendas, artículos y clientes.
 9. [x] **Front, compra:** login, catálogo y carrito.
 10. [x] **Entrega:** README y prueba completa desde cero.
+11. [x] **Administrador:** usuario, permisos por rol y login como página inicial.

@@ -5,7 +5,7 @@ using MLG.Business;
 namespace MLG.Api.Controllers;
 
 [ApiController]
-[Authorize]
+[Authorize(Roles = Roles.Cliente)]
 [Route("api/compras")]
 public class ComprasController(CompraService compras) : ControllerBase
 {
@@ -14,6 +14,7 @@ public class ComprasController(CompraService compras) : ControllerBase
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Confirmar(ConfirmarCompraDto datos) =>
         await compras.ConfirmarAsync(User.ClienteId(), datos) ? NoContent() : Unauthorized();

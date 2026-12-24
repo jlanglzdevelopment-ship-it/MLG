@@ -54,7 +54,7 @@ export class Catalogo {
   }
 
   protected cargar() {
-    this.servicio.listar().subscribe({
+    this.servicio.listarEnVenta().subscribe({
       next: (articulos) => {
         this.articulos.set(articulos);
         this.error.set('');

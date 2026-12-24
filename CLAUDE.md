@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Qué es
 
 Examen técnico para la vacante de Desarrollador Full Stack .NET en Master Loyalty Group: un pequeño
-e-commerce con CRUD de tiendas, artículos y clientes, login del cliente y carrito.
+e-commerce con CRUD de tiendas, artículos y clientes, login de administrador y de cliente, y carrito.
 
 El proyecto se desarrolla de punta a punta con Claude Code y eso se declara abiertamente: la documentación
 que se entregue debe decirlo.
@@ -40,6 +40,7 @@ El avance por piezas está en `docs/ARQUITECTURA.md`.
 | ¿Cómo lo ejecuta y recorre quien lo evalúa? | `README.md` |
 | ¿Qué pide el examen, qué se decidió y qué falta definir? | `docs/REQUERIMIENTO.md` |
 | ¿Cómo se organiza el proyecto y qué pieza sigue? | `docs/ARQUITECTURA.md` |
+| ¿Qué decisiones cambiaron y por qué? | `docs/ADR.md` |
 | ¿Qué riesgos y limitaciones tiene, y en qué estado están? | `docs/RIESGOS.MD` |
 | ¿Qué perfil y tecnologías busca la empresa? | `docs/VACANTE.md` |
 
@@ -52,8 +53,9 @@ Se construye pieza por pieza, en el orden de `docs/ARQUITECTURA.md`: terminar, p
 ahí) antes de empezar la siguiente.
 
 - La API aplica las migraciones al arrancar; un cambio de esquema siempre va en una migración.
-- Los CRUD son públicos por decisión; la compra exige el JWT del cliente. El correo y la contraseña de un cliente
-  solo los cambia él mismo (`PUT /api/auth/acceso`); no agregarlos a la edición pública.
+- Los CRUD exigen el rol `admin`; solo la consulta de artículos es pública, por el catálogo. La compra exige el rol
+  `cliente`: usar siempre `Roles` en `[Authorize]`, porque los ids de `Usuarios` y `Clientes` se repiten.
+- El correo y la contraseña de un cliente solo los cambia él mismo (`PUT /api/auth/acceso`); no agregarlos al CRUD.
 
 ## Trampas
 
@@ -67,5 +69,4 @@ ahí) antes de empezar la siguiente.
   pueden contener datos personales. `docs/VACANTE.md` es privado: está en `.gitignore`; confirmar antes de publicarlo.
 - **SDK de .NET:** el equipo tiene instalado hasta el 11; sin un `global.json` que fije el 8, `dotnet` usa el
   más reciente.
-- **Hash de contraseña:** los clientes se exponen en un CRUD público; ninguna respuesta de la API debe
-  incluirlo.
+- **Hash de contraseña:** ninguna respuesta de la API debe incluir el de clientes ni el del administrador.

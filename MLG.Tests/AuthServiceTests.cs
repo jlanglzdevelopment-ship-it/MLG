@@ -16,7 +16,7 @@ public class AuthServiceTests : IDisposable
         // El correo no distingue mayúsculas.
         var resultado = await _base.Auth.ValidarLoginAsync(new LoginDto("ANA@test.com", "contrasena-1"));
 
-        Assert.Equal(cliente, resultado);
+        Assert.Equal(new UsuarioSesionDto(cliente.Id, "Ana", Roles.Cliente), resultado);
     }
 
     [Theory]
@@ -28,6 +28,37 @@ public class AuthServiceTests : IDisposable
         await _base.CrearClienteAsync();
 
         Assert.Null(await _base.Auth.ValidarLoginAsync(new LoginDto(correo, contrasena)));
+    }
+
+    [Fact]
+    public async Task El_administrador_entra_con_su_rol()
+    {
+        await _base.Auth.CrearAdminAsync();
+
+        var resultado = await _base.Auth.ValidarLoginAsync(new LoginDto("admin@mlg.com", "admin"));
+
+        Assert.Equal(Roles.Admin, resultado?.Rol);
+        Assert.Null(await _base.Auth.ValidarLoginAsync(new LoginDto("admin@mlg.com", "otra")));
+    }
+
+    [Fact]
+    public async Task El_administrador_se_crea_una_sola_vez()
+    {
+        await _base.Auth.CrearAdminAsync();
+        await _base.Auth.CrearAdminAsync();
+
+        Assert.Single(_base.Db.Usuarios);
+    }
+
+    [Fact]
+    public async Task Un_cliente_no_puede_usar_el_correo_del_administrador()
+    {
+        await _base.Auth.CrearAdminAsync();
+        var cliente = await _base.CrearClienteAsync();
+
+        await Assert.ThrowsAsync<ReglaNegocioException>(() => _base.CrearClienteAsync("Admin@mlg.com"));
+        await Assert.ThrowsAsync<ReglaNegocioException>(() => _base.Auth.CambiarAccesoAsync(cliente.Id,
+            new CambiarAccesoDto("contrasena-1", "admin@mlg.com")));
     }
 
     [Fact]

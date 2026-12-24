@@ -25,9 +25,10 @@ public class CompraService(MlgDbContext db)
 
         foreach (var (articuloId, cantidad) in cantidades)
         {
+            // Solo se vende lo que ofrece al menos una tienda.
             // Valida y descuenta en un solo UPDATE: dos compras a la vez no pueden vender la misma pieza.
             var descontados = await db.Articulos
-                .Where(a => a.Id == articuloId && a.Stock >= cantidad)
+                .Where(a => a.Id == articuloId && a.Stock >= cantidad && a.Tiendas.Any())
                 .ExecuteUpdateAsync(s => s.SetProperty(a => a.Stock, a => a.Stock - cantidad));
 
             if (descontados == 0)
@@ -62,13 +63,13 @@ public class CompraService(MlgDbContext db)
     private async Task<string> ExplicarRechazoAsync(List<int> articuloIds)
     {
         var sinStock = await db.Articulos
-            .Where(a => articuloIds.Contains(a.Id))
+            .Where(a => articuloIds.Contains(a.Id) && a.Tiendas.Any())
             .OrderBy(a => a.Descripcion)
             .Select(a => $"{a.Descripcion} (disponibles: {a.Stock})")
             .ToListAsync();
 
         return sinStock.Count < articuloIds.Count
-            ? "Alguno de los artículos del carrito ya no existe."
+            ? "Alguno de los artículos del carrito ya no está a la venta."
             : $"No hay stock suficiente de: {string.Join(", ", sinStock)}.";
     }
 }

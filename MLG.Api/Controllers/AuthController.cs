@@ -13,8 +13,8 @@ public class AuthController(AuthService auth, TokenService tokens) : ControllerB
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<SesionDto>> Login(LoginDto datos) =>
-        await auth.ValidarLoginAsync(datos) is { } cliente
-            ? tokens.CrearSesion(cliente)
+        await auth.ValidarLoginAsync(datos) is { } usuario
+            ? tokens.CrearSesion(usuario)
             : Unauthorized(new ProblemDetails
             {
                 Status = StatusCodes.Status401Unauthorized,
@@ -23,11 +23,12 @@ public class AuthController(AuthService auth, TokenService tokens) : ControllerB
             });
 
     /// <summary>Cambia el correo o la contraseña del cliente con sesión.</summary>
-    [Authorize]
+    [Authorize(Roles = Roles.Cliente)]
     [HttpPut("acceso")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> CambiarAcceso(CambiarAccesoDto datos) =>
         await auth.CambiarAccesoAsync(User.ClienteId(), datos) ? NoContent() : Unauthorized();

@@ -25,16 +25,18 @@ public sealed class BaseDePrueba : IDisposable
 
         var hasher = new PasswordHasher<Cliente>();
         Clientes = new ClienteService(Db, hasher);
-        Auth = new AuthService(Db, hasher, Clientes);
+        Auth = new AuthService(Db, hasher, new PasswordHasher<Usuario>(), Clientes);
         Compras = new CompraService(Db);
     }
 
     public Task<ClienteDto> CrearClienteAsync(string correo = "ana@test.com", string contrasena = "contrasena-1") =>
         Clientes.CrearAsync(new CrearClienteDto("Ana", "Pérez", "Calle 1", correo, contrasena));
 
-    public async Task<int> CrearArticuloAsync(string codigo, int stock)
+    public async Task<int> CrearArticuloAsync(string codigo, int stock, bool enTienda = true)
     {
         var articulo = new Articulo { Codigo = codigo, Descripcion = $"Artículo {codigo}", Precio = 10, Stock = stock };
+        if (enTienda)
+            articulo.Tiendas.Add(new ArticuloTienda { Tienda = new Tienda { Sucursal = "Centro", Direccion = "Calle 2" } });
         Db.Articulos.Add(articulo);
         await Db.SaveChangesAsync();
         return articulo.Id;

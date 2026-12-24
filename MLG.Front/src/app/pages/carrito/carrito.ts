@@ -104,7 +104,7 @@ export class Carrito {
   }
 
   private cargarArticulos() {
-    this.servicio.listar().subscribe({
+    this.servicio.listarEnVenta().subscribe({
       next: (articulos) => this.articulos.set(articulos),
       error: (e) => this.error.set(mensajeDeError(e)),
     });
