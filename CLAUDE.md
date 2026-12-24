@@ -38,7 +38,7 @@ El avance por piezas está en `docs/ARQUITECTURA.md`.
 | Pregunta | Documento |
 |---|---|
 | ¿Cómo lo ejecuta y recorre quien lo evalúa? | `README.md` |
-| ¿Qué pide el examen, qué se decidió y qué falta definir? | `docs/REQUERIMIENTO.md` |
+| ¿Qué pide el examen y qué se decidió? | `docs/REQUERIMIENTO.md` |
 | ¿Cómo se organiza el proyecto y qué pieza sigue? | `docs/ARQUITECTURA.md` |
 | ¿Qué decisiones cambiaron y por qué? | `docs/ADR.md` |
 | ¿Qué riesgos y limitaciones tiene, y en qué estado están? | `docs/RIESGOS.MD` |

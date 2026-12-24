@@ -74,13 +74,10 @@ conocimientos indispensables de la vacante (`VACANTE.md`, privado; no se entrega
 | Documentación de la API | Swagger/OpenAPI |
 | Pruebas unitarias | Pocas, sobre compra, stock y login |
 | Control de versiones | Git |
+| Medio de entrega | Repositorio de GitHub, con el enlace enviado por correo |
 | Forma de trabajo | Desarrollo de punta a punta con Claude Code, declarado con transparencia en la documentación |
 
-## 6. Pendientes
-
-**Por definir**
-
-1. Medio de entrega: repositorio (propuesto), liga o zip.
+## 6. Observaciones
 
 **Huecos del enunciado que resuelve el diseño**
 

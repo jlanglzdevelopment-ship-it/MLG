@@ -114,3 +114,4 @@ Cada pieza se termina, se prueba y se documenta antes de pasar a la siguiente.
 11. [x] **Administrador:** usuario, permisos por rol y login como página inicial.
 12. [x] **Aspecto del front:** tema, estructura de página, CRUD y compra.
 13. [x] **Auditoría:** recorrido del README desde cero, consistencia de los documentos y cierre de riesgos.
+14. [x] **Cierre:** medio de entrega y última revisión del repositorio.

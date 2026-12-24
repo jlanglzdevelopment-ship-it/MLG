@@ -172,5 +172,7 @@ programación de Anthropic.
 - **Claude Code** propuso la arquitectura y escribió el código, las pruebas y la documentación, pieza por pieza, con el
   visto bueno del desarrollador para avanzar a cada una.
 
+Tiempo invertido: unas 3.5 horas de trabajo activo en 3 sesiones de Claude Code.
+
 [CLAUDE.md](CLAUDE.md) contiene las instrucciones que siguió el asistente, y
 [docs/REQUERIMIENTO.md](docs/REQUERIMIENTO.md) separa lo que pide el examen de lo que se decidió.
